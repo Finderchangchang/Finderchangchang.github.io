@@ -1,0 +1,112 @@
+// 中英切换 + 复制微信号
+(function () {
+  var WX = 'jskjkf007';
+
+  // 英文版：照中文的调子重写，不是逐字翻译
+  var EN = {
+    'meta.title': 'Jiege · AI Field Notes — A stepping stone for your long road',
+    'brand': 'Jiege · AI Field Notes',
+    'nav.road': 'The Road', 'nav.built': 'Built', 'nav.help': 'Help', 'nav.talk': 'Talk', 'nav.wx': 'WeChat',
+    'hero.eyebrow': 'Jiege · AI Field Notes',
+    'hero.h1': 'Let me be the step.<br>You go the distance.',
+    'hero.lead': 'Thirteen years of code, eight years leading teams. Now AI is my crew, and every detour I took becomes a step for you.',
+    'hero.t1': 'Tools', 'hero.t1s': 'Pick the right ones',
+    'hero.t2': 'Workflow', 'hero.t2s': 'Set it up right',
+    'hero.t3': 'Pitfalls', 'hero.t3s': 'Skip the ones I hit',
+    'hero.cta1': 'Talk on WeChat', 'hero.cta2': 'See Jev Chat',
+    'p.name': 'Jiege', 'p.role': '13 yrs coding · 8 yrs leading projects',
+    'p.l1': 'GitHub stars · Jev Chat Assistant', 'p.l2': 'AI field notes', 'p.l3': 'X: @jev_chat',
+    's.u1': 'yrs', 's.l1': 'writing code', 's.u2': 'yrs', 's.l2': 'leading projects', 's.l3': 'GitHub stars · Jev', 's.u4': '', 's.l4': 'AI field notes',
+    'road.mark': 'Step 1 · The Road So Far',
+    'road.h2': 'One step ahead, scouting the road for you',
+    'road.p1': 'Thirteen years writing code. Eight years leading projects.',
+    'road.p2': 'Then I changed how I work: I set the direction, write the rules and review the results, while a crew of AIs does the writing.',
+    'road.p3': 'I hit the pitfalls first, and every one of them goes into my field notes.',
+    'road.quote': 'A stepping stone for your long road.',
+    'day.title': 'One day\u0027s work', 'day.sub': 'Sep 21, 2026 · Jev Chat Assistant',
+    'day.a': 'The idea', 'day.b': 'First commit', 'day.c': 'First post on X',
+    'day.note': 'Within three days, five releases: v1.0 → v1.4.',
+    'built.mark': 'Step 2 · What I\u0027ve Built', 'built.h2': 'What I\u0027ve built',
+    'jev.tag': 'Flagship', 'jev.name': 'Jev Chat Assistant',
+    'jev.tagline': 'Read them first. Then reply.',
+    'jev.desc': 'A conversation co-pilot on your phone. It reads between the lines, drafts three replies, and fills one in with a tap. Works with QQ, X DMs and Feishu.',
+    'jev.stars': 'GitHub stars · four apps combined', 'jev.android': 'Android',
+    'jev.asof': 'Star counts as of 2026-10-05.', 'jev.site': 'Website chatjevs.com',
+    'brew.tag': 'Second build', 'brew.name': 'BrewReel',
+    'brew.tagline': 'Great promo reels, even with low-cost models.',
+    'brew.desc': 'One product brief, one command, one vertical promo video.',
+    'brew.site': 'Website brewreel.com',
+    'help.mark': 'Step 3 · How I Can Help', 'help.h2': 'What you can hand to me',
+    'c.tag': 'Main', 'c.title': 'AI Consulting',
+    'c.lead': 'You want to use AI but don\u0027t know where to start, or you\u0027ve hit a pitfall and want a shorter road.',
+    'c.k1': 'Tools', 'c.v1': 'Claude Code, Codex, DeepSeek: what to pick and how to combine them',
+    'c.k2': 'Workflow', 'c.v2': 'Take one repetitive task off your plate and hand it to AI',
+    'c.k3': 'Pitfalls', 'c.v3': 'The ones I\u0027ve hit, you won\u0027t have to',
+    'c.form': 'Online 1:1 · or ask during my live streams', 'c.price': 'Pricing: message me', 'c.cta': 'Book on WeChat',
+    'o.title': 'Collaboration', 'o.lead': 'Bring AI into your team\u0027s real work, or build open source together.',
+    'o.k1': 'Rollout', 'o.v1': 'From plan to production',
+    'o.k2': 'Custom', 'o.v2': 'Tools built around your workflow',
+    'o.k3': 'Together', 'o.v3': 'Build it and ship it together',
+    'o.price': 'Quoted per project', 'o.cta': 'Message me',
+    'talk.mark': 'Step 4 · Let\u0027s Talk', 'talk.h2': 'The steps are laid. Come on up.',
+    'ct.wx': 'WeChat', 'ct.qr': 'WeChat QR', 'ct.todo': 'coming soon', 'ct.copy': 'Copy',
+    'ct.note': 'Please mention why you\u0027re reaching out',
+    'ct.mp': 'WeChat Official Account', 'ct.mpnote': 'Pitfall notes · AI work rules · open source you can install',
+    'ct.else': 'Elsewhere', 'ct.jev': 'Jev website', 'ct.brew': 'BrewReel website',
+    'foot.copy': '© 2026 Jiege · AI Field Notes'
+  };
+  var TOAST = {
+    zh: '微信号已复制：' + WX + '，打开微信搜索添加',
+    en: 'WeChat ID copied: ' + WX + '. Search it in WeChat.'
+  };
+
+  // 记下页面上的中文原文，切回中文时用
+  var ZH = {};
+  document.querySelectorAll('[data-i18n]').forEach(function (el) { ZH[el.getAttribute('data-i18n')] = el.textContent; });
+  document.querySelectorAll('[data-i18n-html]').forEach(function (el) { ZH[el.getAttribute('data-i18n-html')] = el.innerHTML; });
+
+  var current = 'zh';
+  function apply(lang) {
+    var dict = lang === 'en' ? EN : ZH;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (dict[k] !== undefined) el.textContent = dict[k];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n-html');
+      if (dict[k] !== undefined) el.innerHTML = dict[k];
+    });
+    document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+    document.body.classList.toggle('is-en', lang === 'en');
+    document.getElementById('lang').textContent = lang === 'en' ? '中文' : 'EN';
+    current = lang;
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+  }
+
+  // 语言优先级：网址 ?lang= → 上次选择 → 浏览器语言
+  var q = new URLSearchParams(location.search).get('lang');
+  var saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
+  var initial = q || saved || ((navigator.language || 'zh').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
+  if (initial === 'en') apply('en');
+  document.getElementById('lang').addEventListener('click', function () { apply(current === 'en' ? 'zh' : 'en'); });
+
+  // 复制微信号
+  var toast = document.getElementById('toast'), timer = null;
+  function show(text) {
+    toast.textContent = text; toast.classList.add('show');
+    clearTimeout(timer); timer = setTimeout(function () { toast.classList.remove('show'); }, 2400);
+  }
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } finally { document.body.removeChild(ta); }
+    return Promise.resolve();
+  }
+  document.querySelectorAll('.copy-wx').forEach(function (el) {
+    el.addEventListener('click', function () {
+      copy(WX).then(function () { show(TOAST[current]); }, function () { show('WeChat: ' + WX); });
+    });
+  });
+})();
