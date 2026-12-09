@@ -1283,6 +1283,28 @@
       "status": "online",
       "own": false,
       "mobile": null
+    },
+    {
+      "id": "frypan-butter",
+      "sort": 59,
+      "title": "晃煎锅抹黄油",
+      "titleOriginal": "フライパンバター",
+      "summary": "拖动让煎锅倾斜，中间那块黄油边滑边化，把锅底抹满就换下一口。圆、方、心形三口锅，比谁用时最短。",
+      "category": "shoucan",
+      "tags": [
+        "3D"
+      ],
+      "url": "https://x282665.com/games/frypan-butter/",
+      "cover": "covers/frypan-butter.jpg",
+      "authorName": "トドネロ",
+      "authorX": null,
+      "authorSite": "https://x282665.com/",
+      "sourceDomain": "x282665.com",
+      "addedAt": "2026-12-09",
+      "viaUrl": null,
+      "status": "online",
+      "own": false,
+      "mobile": true
     }
   ]
 }
