@@ -13,12 +13,8 @@
 <meta property="og:url" content="https://jiegex.com/talks/grokbot/">
 <link rel="icon" href="../../assets/favicon.png">
 <link rel="stylesheet" href="../../style.css">
-<script defer src="https://umami.jisikeji.cn/script.js" data-website-id="4008490b-d4af-4139-81b4-751cd2e14dd3"></script>
+<script defer src="https://umami.jisikeji.cn/script.js" data-website-id="4008490b-d4af-4139-81b4-751cd2e14dd3" data-domains="jiegex.com,www.jiegex.com"></script>
 <style>
-  .tk-top { border-bottom: 1px solid var(--line); background: rgba(251, 243, 230, .88); }
-  .tk-top .wrap { display: flex; align-items: center; gap: 12px; padding: 16px 0; }
-  .tk-back { font-size: 15px; color: var(--muted); }
-  .tk-back:hover { color: var(--orange-deep); }
   .tk-hero { padding: 56px 0 8px; }
   .tk-eyebrow { font-size: 14px; font-weight: 700; letter-spacing: 1px; color: var(--orange-deep); }
   .tk-hero h1 { font: 900 clamp(36px, 6vw, 58px)/1.2 var(--serif); margin: 10px 0 12px; letter-spacing: 1px; }
@@ -34,10 +30,17 @@
 </head>
 <body>
 
-<header class="tk-top">
-  <div class="wrap">
-    <span class="seal small">杰<br>哥</span>
-    <a class="tk-back" href="../../">← 杰哥的AI踩坑日记</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../../"><span class="seal">杰<br>哥</span><span class="brand-name">杰哥的AI踩坑日记</span></a>
+    <nav class="site-links" aria-label="站内导航">
+      <a href="../../">主页</a>
+      <a href="../../#built">作品</a>
+      <a href="../../games/">小游戏</a>
+      <a href="./" class="on hide-m" aria-current="page">讲稿</a>
+      <a href="../../#help" class="hide-m">合作</a>
+    </nav>
+    <button class="btn btn-sm copy-wx" data-wx="jskjkf007">加微信</button>
   </div>
 </header>
 
@@ -74,6 +77,22 @@
     <span class="foot-copy">© 2026 杰哥的AI踩坑日记</span>
   </div>
 </footer>
+
+<div class="toast" id="toast"></div>
+<script>
+// 导航上的「加微信」：复制微信号（和主页一样）
+(function () {
+  var WX = 'jskjkf007', toast = document.getElementById('toast'), timer = null;
+  function show(t) { toast.textContent = t; toast.classList.add('show'); clearTimeout(timer); timer = setTimeout(function () { toast.classList.remove('show'); }, 2400); }
+  document.querySelectorAll('.copy-wx').forEach(function (el) {
+    el.addEventListener('click', function () {
+      var done = function () { show('微信号已复制：' + WX + '，打开微信搜索添加'); };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(WX).then(done, function () { show('微信：' + WX); });
+      else { var ta = document.createElement('textarea'); ta.value = WX; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } finally { document.body.removeChild(ta); } done(); }
+    });
+  });
+})();
+</script>
 
 </body>
 </html>

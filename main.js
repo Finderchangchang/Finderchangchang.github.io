@@ -6,7 +6,7 @@
   var EN = {
     'meta.title': 'Jiege · AI Field Notes — A stepping stone for your long road',
     'brand': 'Jiege · AI Field Notes',
-    'nav.road': 'The Road', 'nav.built': 'Built', 'nav.help': 'Help', 'nav.talk': 'Talk', 'nav.wx': 'WeChat',
+    'nav.home': 'Home', 'nav.works': 'Work', 'nav.games': 'Games', 'nav.talks': 'Talks', 'nav.help': 'Hire me', 'nav.wx': 'WeChat',
     'hero.eyebrow': 'Jiege · AI Field Notes',
     'hero.h1': 'Let me be the step.<br>You go the distance.',
     'hero.lead': 'Thirteen years of code, eight years leading teams. Now AI is my crew, and every detour I took becomes a step for you.',
@@ -44,7 +44,6 @@
     'wa.tagline': 'Vocabulary practice, turned into a fight.',
     'wa.desc': 'Answer a word right and your hero strikes; three in a row fires the ultimate. Play two-player on one screen, or solo against the computer and through 50 levels. Runs in the browser, no download, no sign-up.',
     'wa.play': 'Play now', 'wa.src': 'v1 source',
-    'nav.games': 'Games',
     'gm.tag': 'Collection · growing', 'gm.name': 'Fan-made Mini Games',
     'gm.tagline': 'Weird little games. Tap and play.',
     'gm.desc': 'Peel an egg with tweezers, cheat at reversi, cram people onto a rush-hour train... browser games made by people online, picked by Jiege. No download, no sign-up. 21 so far, and counting.',

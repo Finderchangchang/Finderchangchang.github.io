@@ -21,7 +21,9 @@
 html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 body { background: var(--cream); color: var(--ink); font-family: var(--sans); line-height: 1.7; -webkit-font-smoothing: antialiased; }
 img { display: block; max-width: 100%; }
+/* 防横向溢出。hidden 会让 body 变成单独的滚动容器，导航吸不住顶；支持 clip 的浏览器改用 clip */
 html, body { overflow-x: hidden; }
+@supports (overflow-x: clip) { html, body { overflow-x: clip; } }
 .hero-in > *, .about > *, .work > *, .pits > *, .services > *, .contact > *, .stats > * { min-width: 0; }
 a { color: inherit; text-decoration: none; }
 .wrap { width: min(1120px, 92vw); margin: 0 auto; }
@@ -46,8 +48,12 @@ a { color: inherit; text-decoration: none; }
 .nav-in { display: flex; align-items: center; gap: 28px; height: 64px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
 .brand-name { font-family: var(--serif); font-size: 18px; }
-.links { display: flex; gap: 22px; margin-left: auto; font-size: 15px; color: var(--muted); }
-.links a:hover { color: var(--orange-deep); }
+/* 全站导航：每一页都是同一条，当前页加 .on 高亮；.hide-m 的项在手机上收起 */
+.site-links { display: flex; gap: 22px; margin-left: auto; font-size: 15px; color: var(--muted); }
+.site-links a { white-space: nowrap; }
+.site-links a:hover { color: var(--orange-deep); }
+.site-links a.on { color: var(--ink); font-weight: 700; position: relative; }
+.site-links a.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 3px; border-radius: 2px; background: var(--orange); }
 
 /* 首屏 */
 .hero { position: relative; overflow: hidden; }
@@ -170,9 +176,10 @@ blockquote { margin-top: 26px; padding: 18px 22px; border-left: 4px solid var(--
 
 /* 手机 */
 @media (max-width: 860px) {
-  .links { display: none; }
-  .nav-in { justify-content: space-between; }
-  .brand-name { font-size: 16px; }
+  .nav-in { gap: 12px; }
+  .brand-name { display: none; }
+  .site-links { gap: 16px; font-size: 14px; }
+  .site-links a.hide-m:not(.on) { display: none; }
   .hero-in { grid-template-columns: 1fr; padding: 40px 0 20px; gap: 28px; }
   .m-br { display: inline; }
   .stats { grid-template-columns: repeat(2, 1fr); margin-top: -20px; }
@@ -213,7 +220,11 @@ blockquote { margin-top: 26px; padding: 18px 22px; border-left: 4px solid var(--
 .is-en .svc-list b { min-width: 90px; }
 .is-en .lead, .is-en .about-text p { font-family: var(--sans); }
 @media (max-width: 860px) {
-  .lang { margin-left: auto; margin-right: 8px; }
+  .lang { padding: 5px 9px; }
+  .lang, .nav .btn-sm { flex: none; white-space: nowrap; }
+  .nav .btn-sm { padding: 8px 14px; }
+  .is-en .nav-in { gap: 10px; }
+  .is-en .site-links { gap: 10px; }
   .trio .t { padding: 10px; }
   .trio b { font-size: 20px; }
   .foot-slogan em { display: block; margin: 4px 0 0; }
