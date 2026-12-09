@@ -53,7 +53,6 @@
     'hg.sub': 'No download, no sign-up.', 'hg.sub2': 'so far, and counting.',
     'hg.random': 'Surprise me', 'hg.all': 'See all →',
     'gt.h2': 'Fan-made mini games', 'gt.lead': 'Browser games made by people online, picked by Jiege. Tap a card to play on the maker\u0027s own site.',
-    'gt.page': 'Open as a page ↗',
     'tk.h2': 'Talks', 'tk.lead': 'Talks from conferences and live streams, as slides you can flip through or download.',
     'help.mark': 'How I Can Help', 'help.h2': 'What you can hand to me',
     'c.tag': 'Main', 'c.title': 'AI Consulting',
