@@ -12,6 +12,12 @@
   var chipsBox = document.getElementById('g-chips');
   var descBox = document.getElementById('g-cat-desc');
   var games = [], filters = [], current = 'all';
+  // 排序：hot = 按 X 上的热度（games.json 里每款的 x.likes：链接到这款游戏的帖子里，点赞最多那条的赞数），new = 最新收录在前
+  var sortMode = /[#&]s=new/.test(location.hash) ? 'new' : 'hot';
+  var DESC_ALL = {
+    hot: '按 X 上的热度排：每款取链接到它的帖子里点赞最多的那条。点卡片直接去作者的网站玩。',
+    'new': '按收录时间排，最新收的在最前面。点卡片直接去作者的网站玩。'
+  };
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -47,7 +53,7 @@
     var up = document.getElementById('g-updated');
     if (up && data.updated) up.textContent = data.updated;
 
-    filters = [{ id: 'all', name: '全部', desc: '按收录顺序排。点卡片直接去作者的网站玩。', match: function () { return true; } }]
+    filters = [{ id: 'all', name: '全部', desc: '', match: function () { return true; } }]
       .concat((data.categories || []).map(function (c) {
         return { id: c.id, name: c.name, desc: c.desc, match: function (g) { return g.category === c.id; } };
       }))
@@ -68,6 +74,7 @@
         select(b.getAttribute('data-c'), true);
         track('games-filter', { c: b.getAttribute('data-c'), page: HOME ? 'home' : 'games' });
       });
+      buildSort();
       var m = /c=([\w-]+)/.exec(location.hash);
       select(m ? m[1] : 'all', false);
     }
@@ -83,11 +90,14 @@
       b.classList.toggle('on', on);
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
-    if (descBox) descBox.textContent = f.desc || '';
-    grid.innerHTML = games.filter(f.match).map(card).join('');
+    if (descBox) descBox.textContent = f.id === 'all' ? DESC_ALL[sortMode] : (f.desc || '');
+    grid.innerHTML = sorted(games.filter(f.match)).map(card).join('');
     if (fromClick) {
-      // 主页上分类记在 #games&c=xx 里，独立页记在 #c=xx 里；刷新、分享都能回到同一个分类
-      var hash = HOME ? '#games' + (current === 'all' ? '' : '&c=' + current) : (current === 'all' ? '' : '#c=' + current);
+      // 主页上分类记在 #games&c=xx 里，独立页记在 #c=xx 里；排序选了「最新收录」再带 s=new。刷新、分享都能回到同一个列表
+      var parts = [];
+      if (current !== 'all') parts.push('c=' + current);
+      if (sortMode === 'new') parts.push('s=new');
+      var hash = HOME ? '#games' + (parts.length ? '&' + parts.join('&') : '') : (parts.length ? '#' + parts.join('&') : '');
       try { history.replaceState(null, '', hash || location.pathname + location.search); } catch (e) {}
       // 筛选条已经吸顶时，换分类后把列表顶部带回来
       var bar = document.getElementById('g-bar');
@@ -97,6 +107,52 @@
       var active = chipsBox.querySelector('.chip.on');
       if (active && active.scrollIntoView) active.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
     }
+  }
+
+  function heat(g) { return (g.x && g.x.likes) || 0; }
+  function sorted(list) {
+    var arr = list.slice();
+    if (sortMode === 'new') return arr.sort(function (a, b) { return b.sort - a.sort; });
+    // 杰哥自制的单词擂台钉在最前，其余按热度从高到低；一样热的按收录顺序
+    return arr.sort(function (a, b) {
+      if (a.own !== b.own) return a.own ? -1 : 1;
+      return heat(b) - heat(a) || a.sort - b.sort;
+    });
+  }
+  function fmtHeat(n) {
+    if (n >= 10000) return (Math.round(n / 1000) / 10).toString().replace(/\.0$/, '') + '万';
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  // 列表上方右侧的「按热度 / 最新收录」切换
+  function buildSort() {
+    var box = document.createElement('div');
+    box.className = 'g-sort';
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-label', '排序');
+    box.innerHTML = '<button type="button" data-s="hot">按热度</button><button type="button" data-s="new">最新收录</button>';
+    var head = document.createElement('div');
+    head.className = 'g-head';
+    var anchor = descBox || grid;
+    anchor.parentNode.insertBefore(head, anchor);
+    if (descBox) head.appendChild(descBox);
+    head.appendChild(box);
+    function paint() {
+      [].forEach.call(box.children, function (b) {
+        var on = b.getAttribute('data-s') === sortMode;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+    paint();
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b || b.getAttribute('data-s') === sortMode) return;
+      sortMode = b.getAttribute('data-s');
+      paint();
+      select(current, true);
+      track('games-sort', { s: sortMode, page: HOME ? 'home' : 'games' });
+    });
   }
 
   function byline(g) {
@@ -116,12 +172,15 @@
     var external = !g.own;
     var cls = 'gc' + (g.own ? ' gc-own' : '') + (g.status === 'maintenance' ? ' gc-off' : '');
     var badge = '<span class="gc-no">' + (g.own ? '杰哥自制' : no(g)) + '</span>';
+    // 热度太低（不到 100 赞）就不挂角标，免得一排「♥ 3」看着冷清
+    var h = heat(g);
+    var hot = !g.own && h >= 100 ? '<span class="gc-heat" title="X 上链接这款游戏的帖子里，点赞最多那条的赞数">♥ ' + fmtHeat(h) + '</span>' : '';
     var tags = (g.tags || []).map(function (t) { return '<span' + (t === '有中文' ? ' class="zh"' : '') + '>' + esc(t) + '</span>'; }).join('');
     var go = g.status === 'maintenance' ? '去看看 ↗' : (external ? '去玩 ↗' : '打开就玩 →');
     var orig = g.titleOriginal && g.titleOriginal !== g.title ? '<div class="gc-orig" lang="ja">' + esc(g.titleOriginal) + '</div>' : '';
     return '<a class="' + cls + '" ' + link(g, HOME ? 'home-grid' : 'grid') + '>' +
         '<div class="gc-cover"><img src="' + esc(g._cover) + '" alt="' + esc(g.title) + ' 游戏画面" loading="lazy" width="640" height="400">' +
-          badge + (g._cat ? '<span class="gc-cat">' + esc(g._cat) + '</span>' : '') + '</div>' +
+          badge + hot + (g._cat ? '<span class="gc-cat">' + esc(g._cat) + '</span>' : '') + '</div>' +
         '<div class="gc-body"><div class="gc-main">' +
           '<div class="gc-title">' + esc(g.title) + '</div>' + orig +
           '<p class="gc-sum">' + esc(g.summary) + '</p>' +

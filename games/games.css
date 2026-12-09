@@ -198,3 +198,16 @@ body:has(#tab-games.on) .toast { bottom: 104px; }
   body:has(#tab-games.on) .toast { bottom: 92px; }
 }
 @media (prefers-reduced-motion: reduce) { .g-fab:hover .dice { animation: none; } }
+
+/* ===== 排序（2026-12-09）：列表上方右侧「按热度 / 最新收录」，封面左下角挂 X 点赞数 ===== */
+.g-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px 16px; margin-bottom: 12px; }
+.g-head .g-cat-desc { flex: 1 1 auto; margin-bottom: 0; padding-top: 5px; }
+.g-sort { flex: none; display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); }
+.g-sort button { border: 0; background: none; border-radius: 999px; padding: 6px 13px; font: 600 13px/1 var(--sans); color: var(--muted); cursor: pointer; white-space: nowrap; }
+.g-sort button.on { background: var(--charcoal); color: #fff; }
+.gc-heat { position: absolute; left: 8px; bottom: 8px; font: 800 12px/1 var(--sans); color: #fff; background: rgba(183, 50, 43, .9); padding: 5px 8px; border-radius: 6px; letter-spacing: .3px; }
+@media (max-width: 640px) {
+  .g-head { flex-direction: column-reverse; align-items: stretch; gap: 8px; }
+  .g-sort { align-self: flex-start; }
+  .g-head .g-cat-desc { padding-top: 0; }
+}

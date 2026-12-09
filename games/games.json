@@ -55,7 +55,13 @@
       "viaUrl": null,
       "status": "online",
       "own": true,
-      "mobile": true
+      "mobile": true,
+      "x": {
+        "likes": 137,
+        "views": 20739,
+        "post": "https://x.com/jev_chat/status/2129214511731380328",
+        "src": "url"
+      }
     },
     {
       "id": "poop-challenge",
@@ -77,7 +83,13 @@
       "viaUrl": "https://x.com/jev_chat/status/2130325178509119866",
       "status": "online",
       "own": false,
-      "mobile": null
+      "mobile": null,
+      "x": {
+        "likes": 4845,
+        "views": 1189556,
+        "post": "https://x.com/gachopopo/status/2130245647827964162",
+        "src": "url"
+      }
     },
     {
       "id": "muki",
@@ -101,7 +113,13 @@
       "viaUrl": "https://x.com/jev_chat/status/2130325178509119866",
       "status": "online",
       "own": false,
-      "mobile": true
+      "mobile": true,
+      "x": {
+        "likes": 1,
+        "views": 393,
+        "post": "https://x.com/Asteria_runa/status/2129944018738147391",
+        "src": "url"
+      }
     },
     {
       "id": "palette-master",
@@ -121,7 +139,13 @@
       "viaUrl": "https://x.com/jev_chat/status/2130325178509119866",
       "status": "online",
       "own": false,
-      "mobile": null
+      "mobile": null,
+      "x": {
+        "likes": 22255,
+        "views": 18302674,
+        "post": "https://x.com/tamago_ushiad/status/2129115589809709260",
+        "src": "url"
+      }
     },
     {
       "id": "marugori",
@@ -143,7 +167,13 @@
       "viaUrl": "https://x.com/jev_chat/status/2130325178509119866",
       "status": "online",
       "own": false,
-      "mobile": null
+      "mobile": null,
+      "x": {
+        "likes": 15287,
+        "views": 13121316,
+        "post": "https://x.com/hitomise_com/status/2129130164869341320",
+        "src": "url"
+      }
     },
     {
       "id": "jet-dish-wash",
@@ -165,7 +195,13 @@
       "viaUrl": "https://x.com/jev_chat/status/2130325178509119866",
       "status": "online",
       "own": false,
-      "mobile": null
+      "mobile": null,
+      "x": {
+        "likes": 1297,
+        "views": 266867,
+        "post": "https://x.com/x282665/status/2129849634239725881",
+        "src": "url"
+      }
     },
     {
       "id": "block-puzzle",
@@ -187,7 +223,13 @@
       "viaUrl": "https://x.com/jev_chat/status/2130325178509119866",
       "status": "online",
       "own": false,
-      "mobile": null
+      "mobile": null,
+      "x": {
+        "likes": 34,
+        "views": 7416,
+        "post": "https://x.com/hoshihirohiroro/status/2130200377157099803",
+        "src": "url"
+      }
     },
     {
       "id": "ride-the-horse",
@@ -209,7 +251,13 @@
       "viaUrl": "https://x.com/jev_chat/status/2130325178509119866",
       "status": "online",
       "own": false,
-      "mobile": null
+      "mobile": null,
+      "x": {
+        "likes": 8979,
+        "views": 562653,
+        "post": "https://x.com/zubububu/status/2130217052225028422",
+        "src": "url"
+      }
     },
     {
       "id": "soft-cream",
@@ -231,7 +279,13 @@
       "viaUrl": "https://x.com/jev_chat/status/2130325178509119866",
       "status": "online",
       "own": false,
-      "mobile": true
+      "mobile": true,
+      "x": {
+        "likes": 108,
+        "views": 44780,
+        "post": "https://x.com/Kt_chaan2204/status/2129396644747898889",
+        "src": "url"
+      }
     },
     {
       "id": "tesuri-kitaku",
@@ -251,7 +305,13 @@
       "viaUrl": "https://x.com/jev_chat/status/2130325178509119866",
       "status": "maintenance",
       "own": false,
-      "mobile": null
+      "mobile": null,
+      "x": {
+        "likes": 3894,
+        "views": 746669,
+        "post": "https://x.com/ritsu_rita24/status/2130162228980785420",
+        "src": "url"
+      }
     },
     {
       "id": "power-reversi-3d",
@@ -274,7 +334,13 @@
       "viaUrl": "https://x.com/jev_chat/status/2130325178509119866",
       "status": "online",
       "own": false,
-      "mobile": null
+      "mobile": null,
+      "x": {
+        "likes": 252,
+        "views": 136165,
+        "post": "https://x.com/x282665/status/2130306879817666976",
+        "src": "url"
+      }
     },
     {
       "id": "dice-tower",
@@ -296,7 +362,13 @@
       "viaUrl": "https://x.com/jev_chat/status/2130325178509119866",
       "status": "online",
       "own": false,
-      "mobile": true
+      "mobile": true,
+      "x": {
+        "likes": 605,
+        "views": 136404,
+        "post": "https://x.com/WAQK12674/status/2130225894157402378",
+        "src": "url"
+      }
     },
     {
       "id": "juice-shokunin",
@@ -316,7 +388,11 @@
       "viaUrl": "https://x.com/jev_chat/status/2130325178509119866",
       "status": "online",
       "own": false,
-      "mobile": null
+      "mobile": null,
+      "x": {
+        "likes": 0,
+        "src": "none"
+      }
     },
     {
       "id": "mada-noremasu",
@@ -336,7 +412,13 @@
       "viaUrl": "https://x.com/jev_chat/status/2130325178509119866",
       "status": "online",
       "own": false,
-      "mobile": null
+      "mobile": null,
+      "x": {
+        "likes": 49,
+        "views": 48692,
+        "post": "https://x.com/nyurakoro/status/2130140311389417531",
+        "src": "url"
+      }
     },
     {
       "id": "gotoubun",
@@ -356,7 +438,13 @@
       "viaUrl": "https://x.com/jev_chat/status/2130325178509119866",
       "status": "online",
       "own": false,
-      "mobile": null
+      "mobile": null,
+      "x": {
+        "likes": 6836,
+        "views": 3595691,
+        "post": "https://x.com/hitomise_com/status/2129875852871848238",
+        "src": "url"
+      }
     },
     {
       "id": "tada-noboru",
@@ -379,7 +467,11 @@
       "viaUrl": "https://x.com/jev_chat/status/2130325178509119866",
       "status": "online",
       "own": false,
-      "mobile": null
+      "mobile": null,
+      "x": {
+        "likes": 0,
+        "src": "none"
+      }
     },
     {
       "id": "masai-simulator",
@@ -401,7 +493,11 @@
       "viaUrl": "https://x.com/jev_chat/status/2130325178509119866",
       "status": "online",
       "own": false,
-      "mobile": true
+      "mobile": true,
+      "x": {
+        "likes": 0,
+        "src": "none"
+      }
     },
     {
       "id": "unagi",
@@ -424,7 +520,13 @@
       "viaUrl": "https://x.com/jev_chat/status/2130325178509119866",
       "status": "online",
       "own": false,
-      "mobile": null
+      "mobile": null,
+      "x": {
+        "likes": 767,
+        "views": 203632,
+        "post": "https://x.com/vyaPudzd1E54661/status/2129916356149854318",
+        "src": "url"
+      }
     },
     {
       "id": "musicbox",
@@ -446,7 +548,13 @@
       "viaUrl": "https://x.com/jev_chat/status/2130325178509119866",
       "status": "online",
       "own": false,
-      "mobile": null
+      "mobile": null,
+      "x": {
+        "likes": 10659,
+        "views": 2785864,
+        "post": "https://x.com/229x812/status/2128733548949696642",
+        "src": "url"
+      }
     },
     {
       "id": "hanakakusen",
@@ -468,7 +576,13 @@
       "viaUrl": "https://x.com/jev_chat/status/2130325178509119866",
       "status": "online",
       "own": false,
-      "mobile": true
+      "mobile": true,
+      "x": {
+        "likes": 1852,
+        "views": 847697,
+        "post": "https://x.com/oichi_konnyaku/status/2130277071872287071",
+        "src": "url"
+      }
     },
     {
       "id": "inchiki-reversi",
@@ -491,7 +605,13 @@
       "viaUrl": "https://x.com/jev_chat/status/2130325178509119866",
       "status": "online",
       "own": false,
-      "mobile": true
+      "mobile": true,
+      "x": {
+        "likes": 827,
+        "views": 166829,
+        "post": "https://x.com/baga_king0/status/2129933575105700198",
+        "src": "url"
+      }
     },
     {
       "id": "settai-yakiniku",
@@ -511,7 +631,13 @@
       "viaUrl": null,
       "status": "online",
       "own": false,
-      "mobile": true
+      "mobile": true,
+      "x": {
+        "likes": 3,
+        "views": 104,
+        "post": "https://x.com/flauto_magico/status/2128152908768452618",
+        "src": "url"
+      }
     },
     {
       "id": "tofu-nukimasu",
@@ -533,7 +659,11 @@
       "viaUrl": null,
       "status": "online",
       "own": false,
-      "mobile": true
+      "mobile": true,
+      "x": {
+        "likes": 0,
+        "src": "none"
+      }
     },
     {
       "id": "kataguruma",
@@ -555,7 +685,11 @@
       "viaUrl": null,
       "status": "online",
       "own": false,
-      "mobile": true
+      "mobile": true,
+      "x": {
+        "likes": 0,
+        "src": "none"
+      }
     },
     {
       "id": "sanma",
@@ -575,7 +709,13 @@
       "viaUrl": null,
       "status": "online",
       "own": false,
-      "mobile": true
+      "mobile": true,
+      "x": {
+        "likes": 309,
+        "views": 41998,
+        "post": "https://x.com/gachopopo/status/2115770276793499894",
+        "src": "url"
+      }
     },
     {
       "id": "shibainu",
@@ -598,7 +738,13 @@
       "viaUrl": null,
       "status": "online",
       "own": false,
-      "mobile": true
+      "mobile": true,
+      "x": {
+        "likes": 34,
+        "views": 13500,
+        "post": "https://x.com/ROBITdesuyo/status/2124706943508136189",
+        "src": "url"
+      }
     },
     {
       "id": "oshiire",
@@ -618,7 +764,13 @@
       "viaUrl": null,
       "status": "online",
       "own": false,
-      "mobile": true
+      "mobile": true,
+      "x": {
+        "likes": 8,
+        "views": 6455,
+        "post": "https://x.com/CYMVrCYM/status/2124477163374248152",
+        "src": "url"
+      }
     },
     {
       "id": "milliken",
@@ -638,7 +790,11 @@
       "viaUrl": null,
       "status": "online",
       "own": false,
-      "mobile": true
+      "mobile": true,
+      "x": {
+        "likes": 0,
+        "src": "none"
+      }
     },
     {
       "id": "untangle",
@@ -660,7 +816,13 @@
       "viaUrl": null,
       "status": "online",
       "own": false,
-      "mobile": true
+      "mobile": true,
+      "x": {
+        "likes": 1,
+        "views": 27,
+        "post": "https://x.com/Bulu_Apple/status/2128701238313451604",
+        "src": "url"
+      }
     },
     {
       "id": "yabai-claimer",
@@ -680,7 +842,13 @@
       "viaUrl": null,
       "status": "online",
       "own": false,
-      "mobile": true
+      "mobile": true,
+      "x": {
+        "likes": 60,
+        "views": 27178,
+        "post": "https://x.com/Pattunnpanntu/status/2122199316769161475",
+        "src": "url"
+      }
     },
     {
       "id": "ishi-isan",
@@ -700,7 +868,13 @@
       "viaUrl": null,
       "status": "online",
       "own": false,
-      "mobile": null
+      "mobile": null,
+      "x": {
+        "likes": 10,
+        "views": 258,
+        "post": "https://x.com/ziver0/status/2048407254177886375",
+        "src": "url"
+      }
     },
     {
       "id": "suna-suika",
@@ -720,7 +894,13 @@
       "viaUrl": null,
       "status": "online",
       "own": false,
-      "mobile": null
+      "mobile": null,
+      "x": {
+        "likes": 7,
+        "views": 488,
+        "post": "https://x.com/ziver0/status/2051342720409403552",
+        "src": "url"
+      }
     },
     {
       "id": "follower-ude",
@@ -740,7 +920,13 @@
       "viaUrl": null,
       "status": "online",
       "own": false,
-      "mobile": null
+      "mobile": null,
+      "x": {
+        "likes": 18,
+        "views": 8803,
+        "post": "https://x.com/baga_king0/status/2126318878150324272",
+        "src": "url"
+      }
     },
     {
       "id": "dekkai-naderu",
@@ -763,7 +949,13 @@
       "viaUrl": null,
       "status": "online",
       "own": false,
-      "mobile": null
+      "mobile": null,
+      "x": {
+        "likes": 72,
+        "views": 7256,
+        "post": "https://x.com/baga_king0/status/2129882973935931478",
+        "src": "url"
+      }
     },
     {
       "id": "keshigomu",
@@ -785,7 +977,13 @@
       "viaUrl": null,
       "status": "online",
       "own": false,
-      "mobile": null
+      "mobile": null,
+      "x": {
+        "likes": 4098,
+        "views": 3232964,
+        "post": "https://x.com/hitomise_com/status/2126965171474272735",
+        "src": "url"
+      }
     },
     {
       "id": "barikan",
@@ -805,7 +1003,13 @@
       "viaUrl": null,
       "status": "online",
       "own": false,
-      "mobile": null
+      "mobile": null,
+      "x": {
+        "likes": 148,
+        "views": 78451,
+        "post": "https://x.com/hitomise_com/status/2126613737302114755",
+        "src": "url"
+      }
     },
     {
       "id": "unchi",
@@ -827,7 +1031,13 @@
       "viaUrl": null,
       "status": "online",
       "own": false,
-      "mobile": null
+      "mobile": null,
+      "x": {
+        "likes": 17,
+        "views": 12613,
+        "post": "https://x.com/jev_chat/status/2130537170209534021",
+        "src": "url"
+      }
     },
     {
       "id": "defou-clockout-60",
@@ -849,7 +1059,11 @@
       "viaUrl": null,
       "status": "online",
       "own": false,
-      "mobile": null
+      "mobile": null,
+      "x": {
+        "likes": 0,
+        "src": "none"
+      }
     },
     {
       "id": "jugyochu",
@@ -872,7 +1086,13 @@
       "viaUrl": null,
       "status": "online",
       "own": false,
-      "mobile": null
+      "mobile": null,
+      "x": {
+        "likes": 14616,
+        "views": 3562177,
+        "post": "https://x.com/vyaPudzd1E54661/status/2125930508924448935",
+        "src": "url"
+      }
     },
     {
       "id": "akeraremasen",
@@ -894,7 +1114,13 @@
       "viaUrl": null,
       "status": "online",
       "own": false,
-      "mobile": null
+      "mobile": null,
+      "x": {
+        "likes": 954,
+        "views": 213253,
+        "post": "https://x.com/vyaPudzd1E54661/status/2120851870940074029",
+        "src": "url"
+      }
     },
     {
       "id": "awa-kienai",
@@ -916,7 +1142,13 @@
       "viaUrl": null,
       "status": "online",
       "own": false,
-      "mobile": null
+      "mobile": null,
+      "x": {
+        "likes": 7018,
+        "views": 955823,
+        "post": "https://x.com/vyaPudzd1E54661/status/2119411907908243882",
+        "src": "url"
+      }
     },
     {
       "id": "megusuri",
@@ -936,7 +1168,13 @@
       "viaUrl": null,
       "status": "online",
       "own": false,
-      "mobile": true
+      "mobile": true,
+      "x": {
+        "likes": 599,
+        "views": 202901,
+        "post": "https://x.com/MXFh5UyWeA32792/status/2121144532699873299",
+        "src": "url"
+      }
     },
     {
       "id": "jinsei",
@@ -958,7 +1196,13 @@
       "viaUrl": null,
       "status": "online",
       "own": false,
-      "mobile": null
+      "mobile": null,
+      "x": {
+        "likes": 3501,
+        "views": 599336,
+        "post": "https://x.com/sinigami1005/status/2122459165222481991",
+        "src": "url"
+      }
     },
     {
       "id": "le-zassou",
@@ -978,7 +1222,13 @@
       "viaUrl": null,
       "status": "online",
       "own": false,
-      "mobile": true
+      "mobile": true,
+      "x": {
+        "likes": 17641,
+        "views": 6025135,
+        "post": "https://x.com/gachopopo/status/2119489369270796781",
+        "src": "url"
+      }
     },
     {
       "id": "nusumarenai-kasa",
@@ -1001,7 +1251,13 @@
       "viaUrl": null,
       "status": "online",
       "own": false,
-      "mobile": null
+      "mobile": null,
+      "x": {
+        "likes": 1507,
+        "views": 185692,
+        "post": "https://x.com/mainichi_labo/status/2119766565680042248",
+        "src": "url"
+      }
     },
     {
       "id": "peanuts",
@@ -1021,7 +1277,13 @@
       "viaUrl": null,
       "status": "online",
       "own": false,
-      "mobile": null
+      "mobile": null,
+      "x": {
+        "likes": 41534,
+        "views": 5789502,
+        "post": "https://x.com/nishiibe/status/2117940574112436323",
+        "src": "url"
+      }
     },
     {
       "id": "sign-kai",
@@ -1041,7 +1303,11 @@
       "viaUrl": null,
       "status": "online",
       "own": false,
-      "mobile": null
+      "mobile": null,
+      "x": {
+        "likes": 20000,
+        "src": "kr"
+      }
     },
     {
       "id": "unused-name",
@@ -1063,7 +1329,11 @@
       "viaUrl": null,
       "status": "online",
       "own": false,
-      "mobile": null
+      "mobile": null,
+      "x": {
+        "likes": 110000,
+        "src": "kr"
+      }
     },
     {
       "id": "meiga-onaoshi",
@@ -1085,7 +1355,13 @@
       "viaUrl": null,
       "status": "online",
       "own": false,
-      "mobile": true
+      "mobile": true,
+      "x": {
+        "likes": 10657,
+        "views": 7597533,
+        "post": "https://x.com/FlehmenStudio/status/2116868436001472753",
+        "src": "url"
+      }
     },
     {
       "id": "turkish-ice-cream",
@@ -1107,7 +1383,11 @@
       "viaUrl": null,
       "status": "online",
       "own": false,
-      "mobile": null
+      "mobile": null,
+      "x": {
+        "likes": 8383,
+        "src": "kr"
+      }
     },
     {
       "id": "zekkyou",
@@ -1130,7 +1410,11 @@
       "viaUrl": null,
       "status": "online",
       "own": false,
-      "mobile": null
+      "mobile": null,
+      "x": {
+        "likes": 1172,
+        "src": "kr"
+      }
     },
     {
       "id": "maguro-rta",
@@ -1153,7 +1437,11 @@
       "viaUrl": null,
       "status": "online",
       "own": false,
-      "mobile": null
+      "mobile": null,
+      "x": {
+        "likes": 3440,
+        "src": "kr"
+      }
     },
     {
       "id": "musubime",
@@ -1175,7 +1463,11 @@
       "viaUrl": null,
       "status": "online",
       "own": false,
-      "mobile": null
+      "mobile": null,
+      "x": {
+        "likes": 3354,
+        "src": "kr"
+      }
     },
     {
       "id": "soba",
@@ -1197,7 +1489,11 @@
       "viaUrl": null,
       "status": "online",
       "own": false,
-      "mobile": true
+      "mobile": true,
+      "x": {
+        "likes": 4714,
+        "src": "kr"
+      }
     },
     {
       "id": "bakuso-kickboard",
@@ -1220,7 +1516,11 @@
       "viaUrl": null,
       "status": "online",
       "own": false,
-      "mobile": null
+      "mobile": null,
+      "x": {
+        "likes": 10000,
+        "src": "kr"
+      }
     },
     {
       "id": "spaghetti",
@@ -1240,7 +1540,11 @@
       "viaUrl": null,
       "status": "online",
       "own": false,
-      "mobile": null
+      "mobile": null,
+      "x": {
+        "likes": 334,
+        "src": "kr"
+      }
     },
     {
       "id": "ringo",
@@ -1260,29 +1564,11 @@
       "viaUrl": null,
       "status": "online",
       "own": false,
-      "mobile": null
-    },
-    {
-      "id": "trap-opt",
-      "sort": 58,
-      "title": "记门高放舷梯",
-      "titleOriginal": "タラップ最適化問題",
-      "summary": "先看 3 秒飞机舱门有多高，再在看不见的地方 7 秒内凭感觉调好舷梯高度，车开过去才知道差了几厘米。",
-      "category": "shoucan",
-      "tags": [
-        "3D"
-      ],
-      "url": "https://yutaka2-games.pages.dev/games/trap-optimization/",
-      "cover": "covers/trap-opt.jpg",
-      "authorName": "豊か2 GAMES",
-      "authorX": "tnxxxxls2",
-      "authorSite": "https://yutaka2-games.pages.dev/",
-      "sourceDomain": "yutaka2-games.pages.dev",
-      "addedAt": "2026-12-09",
-      "viaUrl": null,
-      "status": "online",
-      "own": false,
-      "mobile": null
+      "mobile": null,
+      "x": {
+        "likes": 20000,
+        "src": "kr"
+      }
     },
     {
       "id": "frypan-butter",
@@ -1304,7 +1590,14 @@
       "viaUrl": null,
       "status": "online",
       "own": false,
-      "mobile": true
+      "mobile": true,
+      "x": {
+        "likes": 8473,
+        "views": 3589067,
+        "post": "https://x.com/hisaki2580/status/2128098694620934298",
+        "src": "url"
+      }
     }
-  ]
+  ],
+  "heatUpdated": "2026-12-09"
 }
