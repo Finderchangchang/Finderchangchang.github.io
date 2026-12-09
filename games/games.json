@@ -828,6 +828,28 @@
       "status": "online",
       "own": false,
       "mobile": null
+    },
+    {
+      "id": "defou-clockout-60",
+      "sort": 38,
+      "title": "下班前最后60秒",
+      "titleOriginal": "下班前最后60秒",
+      "summary": "再晚一秒领导就要喊你了：躲开领导的视线巡查，顶住电梯里的三连问，到一楼拿到外卖才算真下班。一周六天，六关。",
+      "category": "egao",
+      "tags": [
+        "有中文"
+      ],
+      "url": "https://www.bilibili.com/toy/defou-clockout-60-20261124/index.html",
+      "cover": "covers/defou-clockout-60.jpg",
+      "authorName": "跟着得否学AI",
+      "authorX": null,
+      "authorSite": null,
+      "sourceDomain": "bilibili.com",
+      "addedAt": "2026-12-09",
+      "viaUrl": null,
+      "status": "online",
+      "own": false,
+      "mobile": null
     }
   ]
 }
