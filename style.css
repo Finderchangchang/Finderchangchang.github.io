@@ -18,7 +18,7 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h, 64px) + 12px); }
 body { background: var(--cream); color: var(--ink); font-family: var(--sans); line-height: 1.7; -webkit-font-smoothing: antialiased; }
 img { display: block; max-width: 100%; }
 /* 防横向溢出。hidden 会让 body 变成单独的滚动容器，导航吸不住顶；支持 clip 的浏览器改用 clip */
@@ -48,7 +48,7 @@ a { color: inherit; text-decoration: none; }
 .nav-in { display: flex; align-items: center; gap: 28px; height: 64px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
 .brand-name { font-family: var(--serif); font-size: 18px; }
-/* 全站导航：每一页都是同一条，当前页加 .on 高亮；.hide-m 的项在手机上收起 */
+/* 全站导航：每一页都是同一条，当前页加 .on 高亮；手机上导航单独占第二行，五项全显示 */
 .site-links { display: flex; gap: 22px; margin-left: auto; font-size: 15px; color: var(--muted); }
 .site-links a { white-space: nowrap; }
 .site-links a:hover { color: var(--orange-deep); }
@@ -57,7 +57,7 @@ a { color: inherit; text-decoration: none; }
 
 /* 首屏 */
 .hero { position: relative; overflow: hidden; }
-.hero-in { position: relative; z-index: 2; display: grid; grid-template-columns: 1.35fr .9fr; gap: 48px; align-items: center; padding: 72px 0 36px; }
+.hero-in { position: relative; z-index: 2; display: grid; grid-template-columns: 1.35fr .9fr; gap: 48px; align-items: center; padding: 34px 0 20px; }
 .eyebrow { display: inline-block; font-size: 14px; letter-spacing: 3px; color: var(--orange-deep); border: 1px solid var(--orange); border-radius: 999px; padding: 3px 14px; margin-bottom: 22px; }
 .hero h1 { font-family: var(--serif); font-weight: 800; font-size: clamp(42px, 6.2vw, 76px); line-height: 1.18; letter-spacing: 2px; }
 .lead { font-size: clamp(18px, 2vw, 22px); color: var(--charcoal); margin: 24px 0 32px; }
@@ -176,10 +176,6 @@ blockquote { margin-top: 26px; padding: 18px 22px; border-left: 4px solid var(--
 
 /* 手机 */
 @media (max-width: 860px) {
-  .nav-in { gap: 12px; }
-  .brand-name { display: none; }
-  .site-links { gap: 16px; font-size: 14px; }
-  .site-links a.hide-m:not(.on) { display: none; }
   .hero-in { grid-template-columns: 1fr; padding: 40px 0 20px; gap: 28px; }
   .m-br { display: inline; }
   .stats { grid-template-columns: repeat(2, 1fr); margin-top: -20px; }
@@ -231,3 +227,72 @@ blockquote { margin-top: 26px; padding: 18px 22px; border-left: 4px solid var(--
 }
 
 .is-en .step-mark small { display: none; }
+
+/* ---------- 首页 Tab（2026-12-09）：主页 / 作品 / 小游戏 / 讲稿 / 合作，同一时间只显示一块 ---------- */
+:root { --nav-h: 64px; }
+.js .tab-panel { display: none; }
+.js .tab-panel.on { display: block; animation: tab-in .28s ease; }
+@keyframes tab-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.tab-panel > .sec:first-child { padding-top: 44px; }
+.tab-panel > .sec-dark:first-child { margin-top: 0; }
+.tab-panel > .sec-tint:first-child { background: linear-gradient(180deg, #F6E8D4, #F6E8D4 80%, transparent); }
+.tab-panel:last-child > .sec:last-child { padding-bottom: 64px; }
+.stats-flat { margin: 8px auto 64px; }
+.tab-head { padding: 40px 0 22px; }
+.tab-head .eyebrow { margin-bottom: 16px; letter-spacing: 2px; }
+.tab-head h2 { font: 800 clamp(28px, 3.6vw, 40px)/1.3 var(--serif); margin-bottom: 10px; }
+.tab-head .sec-lead { margin: 0 0 20px; }
+.tab-head .sec-lead b, .hg-sub b { font: 800 20px var(--serif); color: var(--orange-deep); }
+
+/* 主页首屏：大标题下面压一条小游戏，山路图垫在它后面 */
+.home-games { position: relative; z-index: 3; padding: 18px 20px 16px; background: rgba(255, 250, 242, .94); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.home-games + .hero-art { margin-top: -150px; }
+/* 首屏压一压，让下面那排游戏在常见笔记本屏幕上露出来 */
+.hero h1 { font-size: clamp(40px, 5.4vw, 66px); }
+.hero .lead { margin: 16px 0 22px; }
+.hero .trio { margin: 0 0 22px; }
+.hg-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; margin-bottom: 14px; }
+.hg-head > div { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-width: 0; }
+.hg-head .tag { margin-bottom: 0; }
+.hg-head h2 { font: 800 22px/1.35 var(--serif); }
+.hg-sub { font-size: 14px; color: var(--muted); }
+.hg-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.hg-cta .btn { padding: 9px 18px; font-size: 15px; }
+.hg-strip-wrap { position: relative; }
+.hg-arrow { position: absolute; top: 46px; z-index: 2; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: #fff; box-shadow: 0 6px 16px -8px rgba(60, 40, 15, .5); font: 700 22px/1 var(--sans); color: var(--ink); cursor: pointer; }
+.hg-arrow:hover { border-color: var(--orange); color: var(--orange-deep); }
+.hg-arrow.prev { left: -14px; }
+.hg-arrow.next { right: -14px; }
+.hg-arrow[disabled] { opacity: 0; pointer-events: none; }
+
+@media (max-width: 860px) {
+  :root { --nav-h: 96px; }
+  /* 导航两行：上面品牌 + 语言 + 加微信，下面五个 Tab */
+  .nav-in { flex-wrap: wrap; height: auto; gap: 0 10px; padding-top: 8px; }
+  .brand { flex: 1; min-width: 0; height: 40px; }
+  .brand-name { display: block; min-width: 0; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .site-links { order: 9; flex: 0 0 100%; margin-left: 0; height: 48px; align-items: center; justify-content: space-between; gap: 0; font-size: 15px; }
+  .site-links a { padding: 6px 4px; }
+  .site-links a.on::after { bottom: 1px; }
+  .is-en .site-links { gap: 0; }
+  /* 首屏顺序：标题 → 小游戏 → 名片 → 山路图 */
+  .hero { display: flex; flex-direction: column; }
+  .hero-in { display: contents; }
+  .hero-text { order: 1; width: min(1120px, 92vw); margin: 0 auto; padding-top: 22px; }
+  .home-games { order: 2; margin-top: 4px; padding: 14px 0 12px 14px; }
+  .profile { order: 3; position: relative; z-index: 3; width: min(1120px, 92vw); margin: 18px auto 0; }
+  .hero-art { order: 4; }
+  .home-games + .hero-art { margin-top: -40px; }
+  .hero .lead { margin: 14px 0 20px; font-size: 17px; line-height: 1.8; }
+  .hero .trio { margin: 0 0 20px; }
+  .hero .eyebrow { margin-bottom: 14px; }
+  .hg-head { padding-right: 14px; margin-bottom: 10px; align-items: center; }
+  .hg-head h2 { font-size: 18px; }
+  .hg-sub { font-size: 13px; }
+  .hg-cta .btn { padding: 7px 14px; font-size: 14px; }
+  .hg-arrow { display: none; }
+  .tab-panel > .sec:first-child { padding-top: 32px; }
+  .tab-head { padding-top: 28px; }
+  .stats-flat { margin-bottom: 44px; }
+}
+

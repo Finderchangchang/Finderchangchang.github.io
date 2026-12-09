@@ -5,6 +5,7 @@
 <!-- 主页搬到了 jiegex.com；在原来的 GitHub 地址打开会自动跳过去 -->
 <script>if(location.hostname==='finderchangchang.github.io')location.replace('https://jiegex.com'+location.pathname+location.search+location.hash);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className+=' js';</script>
 <title data-i18n="meta.title">杰哥的AI踩坑日记 · 愿为一阶石，助君万里行</title>
 <meta name="description" content="13 年开发、8 年项目管理。开源 Jev 聊天助手，GitHub 8K+ Star。选器、布阵、避坑，带你把 AI 用起来。">
 <meta property="og:title" content="杰哥的AI踩坑日记 · Jiege · AI Field Notes">
@@ -12,28 +13,32 @@
 <meta property="og:image" content="https://jiegex.com/assets/banner.jpg">
 <meta property="og:url" content="https://jiegex.com/">
 <link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261209c">
+<link rel="stylesheet" href="games/games.css?v=20261209c">
 <script defer src="https://umami.jisikeji.cn/script.js" data-website-id="4008490b-d4af-4139-81b4-751cd2e14dd3" data-domains="jiegex.com,www.jiegex.com"></script>
 </head>
 <body>
 
 <header class="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="#top"><span class="seal">杰<br>哥</span><span class="brand-name" data-i18n="brand">杰哥的AI踩坑日记</span></a>
+    <a class="brand" href="#home"><span class="seal">杰<br>哥</span><span class="brand-name" data-i18n="brand">杰哥的AI踩坑日记</span></a>
     <nav class="site-links" aria-label="站内导航">
-      <a href="./" class="on" aria-current="page" data-i18n="nav.home">主页</a>
-      <a href="#built" data-i18n="nav.works">作品</a>
-      <a href="games/" data-i18n="nav.games" data-umami-event="home-to-games" data-umami-event-from="nav">小游戏</a>
-      <a href="talks/grokbot/" class="hide-m" data-i18n="nav.talks">讲稿</a>
-      <a href="#help" class="hide-m" data-i18n="nav.help">合作</a>
+      <a href="#home" data-tab="home" class="on" aria-current="page" data-i18n="nav.home">主页</a>
+      <a href="#works" data-tab="works" data-i18n="nav.works" data-umami-event="home-tab" data-umami-event-tab="works">作品</a>
+      <a href="#games" data-tab="games" data-i18n="nav.games" data-umami-event="home-tab" data-umami-event-tab="games">小游戏</a>
+      <a href="#talks" data-tab="talks" data-i18n="nav.talks" data-umami-event="home-tab" data-umami-event-tab="talks">讲稿</a>
+      <a href="#help" data-tab="help" data-i18n="nav.help" data-umami-event="home-tab" data-umami-event-tab="help">合作</a>
     </nav>
     <button class="lang" id="lang" aria-label="切换语言">EN</button>
     <button class="btn btn-sm copy-wx" data-wx="jskjkf007" data-i18n="nav.wx">加微信</button>
   </div>
 </header>
 
+
 <main id="top">
 
+  <!-- 首页是 Tab：主页 / 作品 / 小游戏 / 讲稿 / 合作，main.js 按网址里的 #home、#works 这类标记切换 -->
+  <div class="tab-panel on" id="tab-home">
   <section class="hero">
     <div class="wrap hero-in">
       <div class="hero-text">
@@ -47,7 +52,7 @@
         </div>
         <div class="hero-cta">
           <button class="btn btn-primary copy-wx" data-wx="jskjkf007" data-i18n="hero.cta1">加微信，聊一聊</button>
-          <a class="btn btn-ghost" href="#built" data-i18n="hero.cta2">看 Jev 聊天助手</a>
+          <a class="btn btn-ghost" href="#games" data-umami-event="home-tab" data-umami-event-tab="games" data-umami-event-from="hero"><span class="dice" aria-hidden="true">⚄</span><span data-i18n="hero.cta2">玩个小游戏</span></a>
         </div>
       </div>
       <aside class="card profile">
@@ -61,44 +66,37 @@
         </ul>
       </aside>
     </div>
+
+
+    <!-- 小游戏曝光：大标题下面直接一排，点开就玩 -->
+    <section class="wrap home-games" aria-labelledby="hg-title">
+      <div class="hg-head">
+        <div>
+          <span class="tag" data-i18n="hg.tag">小游戏铺 · 持续收录</span>
+          <h2 id="hg-title" data-i18n="hg.title">网友做的脑洞小游戏，点开就玩</h2>
+          <p class="hg-sub"><span data-i18n="hg.sub">不用下载，不用注册。已收</span> <b class="g-count">21</b> <span data-i18n="hg.sub2">款，持续收录。</span></p>
+        </div>
+        <div class="hg-cta">
+          <button class="btn btn-primary g-random" type="button" data-from="home-random"><span class="dice" aria-hidden="true">⚄</span><span data-i18n="hg.random">随便来一款</span></button>
+          <a class="btn btn-ghost" href="#games" data-i18n="hg.all" data-umami-event="home-tab" data-umami-event-tab="games" data-umami-event-from="strip">看全部 →</a>
+        </div>
+      </div>
+      <div class="hg-strip-wrap">
+        <button class="hg-arrow prev" type="button" aria-label="往左看">‹</button>
+        <div class="g-strip" id="g-strip"></div>
+        <button class="hg-arrow next" type="button" aria-label="往右看">›</button>
+      </div>
+    </section>
     <div class="hero-art" role="img" aria-label="低多边形风格的台阶与远方山路"></div>
   </section>
+  </div>
 
-  <section class="stats wrap">
-    <div class="stat"><b>13<i data-i18n="s.u1">载</i></b><span data-i18n="s.l1">写代码</span></div>
-    <div class="stat"><b>8<i data-i18n="s.u2">年</i></b><span data-i18n="s.l2">带项目</span></div>
-    <div class="stat"><b>8K+</b><span data-i18n="s.l3">GitHub Star · Jev</span></div>
-    <div class="stat"><b>587<i data-i18n="s.u4">篇</i></b><span data-i18n="s.l4">AI 手记</span></div>
-  </section>
-
-  <!-- 第一阶 · 来路 -->
-  <section id="road" class="sec wrap">
-    <div class="step-mark" data-step="1"><span class="stairs"><i></i><i></i><i></i><i></i></span><span data-i18n="road.mark">第一阶 · 来路</span><small>THE ROAD SO FAR</small></div>
-    <div class="about">
-      <div class="about-text">
-        <h2 data-i18n="road.h2">先行一步，替你探路</h2>
-        <p data-i18n="road.p1">写了十三年代码，带了八年项目。</p>
-        <p data-i18n="road.p2">后来换了打法：我定方向、立规矩、做验收，让一群 AI 替我执笔。</p>
-        <p data-i18n="road.p3">一路上的坑，我先踩；踩过的，都写进了「踩坑日记」。</p>
-        <blockquote data-i18n="road.quote">愿为一阶石，助君万里行。</blockquote>
-      </div>
-      <div class="card day">
-        <div class="day-title" data-i18n="day.title">一日之功</div>
-        <div class="day-sub" data-i18n="day.sub">2026.9.21 · Jev 聊天助手</div>
-        <ol class="timeline">
-          <li><time>09:33</time><span data-i18n="day.a">起意</span></li>
-          <li><time>19:09</time><span data-i18n="day.b">第一个提交</span></li>
-          <li><time>20:15</time><span data-i18n="day.c">发出第一条推</span></li>
-        </ol>
-        <p class="day-note" data-i18n="day.note">三日之内，迭代五版：v1.0 → v1.4。</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 第二阶 · 所铸 -->
+  <!-- 作品 -->
+  <div class="tab-panel" id="tab-works">
+  <!-- 所铸 -->
   <section id="built" class="sec sec-tint">
     <div class="wrap">
-      <div class="step-mark" data-step="2"><span class="stairs"><i></i><i></i><i></i><i></i></span><span data-i18n="built.mark">第二阶 · 所铸</span><small>WHAT I'VE BUILT</small></div>
+      <div class="step-mark" data-step="2"><span class="stairs"><i></i><i></i><i></i><i></i></span><span data-i18n="built.mark">所铸</span><small>WHAT I'VE BUILT</small></div>
       <h2 data-i18n="built.h2">所铸之器</h2>
 
       <article class="card work work-main">
@@ -138,20 +136,6 @@
       </article>
 
       <article class="card work work-second">
-        <div class="work-media wide"><img src="assets/talk-grokbot.jpg" alt="Grok Bot 当店长 讲稿封面"></div>
-        <div class="work-body">
-          <span class="tag tag-soft" data-i18n="gb.tag">分享 · 2026.11.29</span>
-          <h3><span data-i18n="gb.name">Grok Bot 当店长</span></h3>
-          <p class="tagline small" data-i18n="gb.tagline">老板不用到店，也能把店管起来。</p>
-          <p data-i18n="gb.desc">Grok Bot 大会上的 5 分钟闪电演讲：给开网吧的朋友接上店里的数据，让 Grok Bot 出日报、盯着老板关心的事。</p>
-          <div class="work-links">
-            <a class="btn btn-primary" href="talks/grokbot/" data-i18n="gb.view">看讲稿</a>
-            <a class="btn btn-ghost" href="talks/grokbot/grokbot-dianzhang.pdf" download="Grok Bot 当店长-讲稿.pdf" data-i18n="gb.pdf">下载 PDF</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card work work-second">
         <div class="work-body">
           <span class="tag tag-soft" data-i18n="wa.tag">小游戏 · 2026.12</span>
           <h3><span data-i18n="wa.name">单词擂台</span></h3>
@@ -164,27 +148,74 @@
         </div>
         <div class="work-media wide"><img src="assets/word-arena.jpg" alt="单词擂台 主视觉"></div>
       </article>
+    </div>
+  </section>
+  </div>
 
+  <!-- 小游戏：和 games/ 独立页同一份数据（games/games.json） -->
+  <div class="tab-panel" id="tab-games">
+    <section class="wrap tab-head">
+      <p class="eyebrow">VIBE CODING · 小游戏铺</p>
+      <h2 data-i18n="gt.h2">网友做的脑洞小游戏</h2>
+      <p class="sec-lead"><span data-i18n="gt.lead">杰哥挑好玩的收进来，点卡片直接去作者的网站玩。已收</span> <b class="g-count">21</b> <span data-i18n="hg.sub2">款，持续收录。</span></p>
+      <div class="hg-cta">
+        <button class="btn btn-primary g-random" type="button" data-from="tab-random"><span class="dice" aria-hidden="true">⚄</span><span data-i18n="hg.random">随便来一款</span></button>
+        <a class="btn btn-ghost" href="games/" data-i18n="gt.page" data-umami-event="home-to-games" data-umami-event-from="tab">单独页面 ↗</a>
+      </div>
+    </section>
+    <div class="g-bar" id="g-bar">
+      <div class="wrap">
+        <div class="g-chips" id="g-chips" role="tablist" aria-label="游戏分类"></div>
+      </div>
+    </div>
+    <section class="wrap g-list">
+      <p class="g-cat-desc" id="g-cat-desc"></p>
+      <div class="g-grid" id="g-grid"><p class="g-loading">游戏加载中……</p></div>
+    </section>
+    <section class="wrap g-recommend" id="g-recommend">
+      <div class="g-rec-in">
+        <div>
+          <h2>你也做了一个？或者刷到了好玩的？</h2>
+          <p>把链接发给杰哥，好玩就收进来，署上作者的名字。加微信 <b>jskjkf007</b>，或者在 X 上私信 <b>@jev_chat</b>。</p>
+        </div>
+        <div class="g-rec-cta">
+          <button class="btn btn-primary copy-wx" data-wx="jskjkf007" data-umami-event="games-wechat" data-umami-event-from="home-recommend">复制微信号</button>
+          <a class="btn btn-ghost" href="https://x.com/jev_chat" target="_blank" rel="noopener" data-umami-event="games-to-x">去 X 私信</a>
+        </div>
+      </div>
+    </section>
+    <p class="wrap g-legal">收录的游戏都是原作者的作品，版权归作者所有。这里只放链接，点开是作者自己的网站，本站不转载任何代码、美术和音效。作者不想被收录，加微信 jskjkf007 或在 X 私信 @jev_chat，收到就下架。</p>
+  </div>
+
+  <!-- 讲稿 -->
+  <div class="tab-panel" id="tab-talks">
+    <section class="sec sec-tint">
+      <div class="wrap">
+        <h2 data-i18n="tk.h2">讲稿</h2>
+        <p class="sec-lead" data-i18n="tk.lead">大会和直播上讲过的东西，整理成能翻、能下载的讲稿。</p>
       <article class="card work work-second">
-        <div class="work-media wide"><a href="games/" data-umami-event="home-to-games" data-umami-event-from="card-cover"><img src="games/cover-home.jpg" alt="网友小游戏合集：镊子剥鸡蛋、拉屎挑战、骑马模拟器等游戏画面"></a></div>
+        <div class="work-media wide"><img src="assets/talk-grokbot.jpg" alt="Grok Bot 当店长 讲稿封面"></div>
         <div class="work-body">
-          <span class="tag tag-soft" data-i18n="gm.tag">合集 · 持续收录</span>
-          <h3><span data-i18n="gm.name">网友小游戏合集</span></h3>
-          <p class="tagline small" data-i18n="gm.tagline">点开就玩的脑洞小游戏。</p>
-          <p data-i18n="gm.desc">镊子剥鸡蛋、拉屎挑战、作弊黑白棋……网友做的网页小游戏，杰哥挑好玩的收进来。不用下载，不用注册，已收 21 款，刷到好玩的接着收。</p>
+          <span class="tag tag-soft" data-i18n="gb.tag">分享 · 2026.11.29</span>
+          <h3><span data-i18n="gb.name">Grok Bot 当店长</span></h3>
+          <p class="tagline small" data-i18n="gb.tagline">老板不用到店，也能把店管起来。</p>
+          <p data-i18n="gb.desc">Grok Bot 大会上的 5 分钟闪电演讲：给开网吧的朋友接上店里的数据，让 Grok Bot 出日报、盯着老板关心的事。</p>
           <div class="work-links">
-            <a class="btn btn-primary" href="games/" data-i18n="gm.go" data-umami-event="home-to-games" data-umami-event-from="card">去逛逛</a>
-            <a class="btn btn-ghost" href="games/#g-recommend" data-i18n="gm.rec">推荐一款</a>
+            <a class="btn btn-primary" href="talks/grokbot/" data-i18n="gb.view">看讲稿</a>
+            <a class="btn btn-ghost" href="talks/grokbot/grokbot-dianzhang.pdf" download="Grok Bot 当店长-讲稿.pdf" data-i18n="gb.pdf">下载 PDF</a>
           </div>
         </div>
       </article>
-    </div>
-  </section>
+      </div>
+    </section>
+  </div>
 
-  <!-- 第三阶 · 可托 -->
-  <section id="help" class="sec sec-dark">
+  <!-- 合作：来路、可托、相逢 -->
+  <div class="tab-panel" id="tab-help">
+  <!-- 可托 -->
+  <section id="svc" class="sec sec-dark">
     <div class="wrap">
-      <div class="step-mark light" data-step="3"><span class="stairs"><i></i><i></i><i></i><i></i></span><span data-i18n="help.mark">第三阶 · 可托</span><small>HOW I CAN HELP</small></div>
+      <div class="step-mark light" data-step="3"><span class="stairs"><i></i><i></i><i></i><i></i></span><span data-i18n="help.mark">可托</span><small>HOW I CAN HELP</small></div>
       <h2 data-i18n="help.h2">可托之事</h2>
       <div class="services">
         <article class="svc svc-main">
@@ -214,9 +245,9 @@
     </div>
   </section>
 
-  <!-- 第四阶 · 相逢 -->
+  <!-- 相逢 -->
   <section id="talk" class="sec wrap">
-    <div class="step-mark" data-step="4"><span class="stairs"><i></i><i></i><i></i><i></i></span><span data-i18n="talk.mark">第四阶 · 相逢</span><small>LET'S TALK</small></div>
+    <div class="step-mark" data-step="4"><span class="stairs"><i></i><i></i><i></i><i></i></span><span data-i18n="talk.mark">相逢</span><small>LET'S TALK</small></div>
     <h2 data-i18n="talk.h2">台阶已铺好，上来聊聊</h2>
     <div class="contact">
       <div class="card ct">
@@ -241,6 +272,38 @@
     </div>
   </section>
 
+  <!-- 来路 -->
+  <section id="road" class="sec wrap">
+    <div class="step-mark" data-step="1"><span class="stairs"><i></i><i></i><i></i><i></i></span><span data-i18n="road.mark">来路</span><small>THE ROAD SO FAR</small></div>
+    <div class="about">
+      <div class="about-text">
+        <h2 data-i18n="road.h2">先行一步，替你探路</h2>
+        <p data-i18n="road.p1">写了十三年代码，带了八年项目。</p>
+        <p data-i18n="road.p2">后来换了打法：我定方向、立规矩、做验收，让一群 AI 替我执笔。</p>
+        <p data-i18n="road.p3">一路上的坑，我先踩；踩过的，都写进了「踩坑日记」。</p>
+        <blockquote data-i18n="road.quote">愿为一阶石，助君万里行。</blockquote>
+      </div>
+      <div class="card day">
+        <div class="day-title" data-i18n="day.title">一日之功</div>
+        <div class="day-sub" data-i18n="day.sub">2026.9.21 · Jev 聊天助手</div>
+        <ol class="timeline">
+          <li><time>09:33</time><span data-i18n="day.a">起意</span></li>
+          <li><time>19:09</time><span data-i18n="day.b">第一个提交</span></li>
+          <li><time>20:15</time><span data-i18n="day.c">发出第一条推</span></li>
+        </ol>
+        <p class="day-note" data-i18n="day.note">三日之内，迭代五版：v1.0 → v1.4。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats stats-flat wrap">
+    <div class="stat"><b>13<i data-i18n="s.u1">载</i></b><span data-i18n="s.l1">写代码</span></div>
+    <div class="stat"><b>8<i data-i18n="s.u2">年</i></b><span data-i18n="s.l2">带项目</span></div>
+    <div class="stat"><b>8K+</b><span data-i18n="s.l3">GitHub Star · Jev</span></div>
+    <div class="stat"><b>587<i data-i18n="s.u4">篇</i></b><span data-i18n="s.l4">AI 手记</span></div>
+  </section>
+  </div>
+
 </main>
 
 <footer class="foot">
@@ -252,6 +315,7 @@
 </footer>
 
 <div class="toast" id="toast"></div>
-<script src="main.js"></script>
+<script src="main.js?v=20261209c"></script>
+<script src="games/games.js?v=20261209c" data-page="home"></script>
 </body>
 </html>

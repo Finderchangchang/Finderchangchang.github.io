@@ -13,11 +13,11 @@
     'hero.t1': 'Tools', 'hero.t1s': 'Pick the right ones',
     'hero.t2': 'Workflow', 'hero.t2s': 'Set it up right',
     'hero.t3': 'Pitfalls', 'hero.t3s': 'Skip the ones I hit',
-    'hero.cta1': 'Talk on WeChat', 'hero.cta2': 'See Jev Chat',
+    'hero.cta1': 'Talk on WeChat', 'hero.cta2': 'Play a mini game',
     'p.name': 'Jiege', 'p.role': '13 yrs coding · 8 yrs leading projects',
     'p.l1': 'GitHub stars · Jev Chat Assistant', 'p.l2': 'AI field notes', 'p.l3': 'X: @jev_chat',
     's.u1': 'yrs', 's.l1': 'writing code', 's.u2': 'yrs', 's.l2': 'leading projects', 's.l3': 'GitHub stars · Jev', 's.u4': '', 's.l4': 'AI field notes',
-    'road.mark': 'Step 1 · The Road So Far',
+    'road.mark': 'The Road So Far',
     'road.h2': 'One step ahead, scouting the road for you',
     'road.p1': 'Thirteen years writing code. Eight years leading projects.',
     'road.p2': 'Then I changed how I work: I set the direction, write the rules and review the results, while a crew of AIs does the writing.',
@@ -26,7 +26,7 @@
     'day.title': 'One day\u0027s work', 'day.sub': 'Sep 21, 2026 · Jev Chat Assistant',
     'day.a': 'The idea', 'day.b': 'First commit', 'day.c': 'First post on X',
     'day.note': 'Within three days, five releases: v1.0 → v1.4.',
-    'built.mark': 'Step 2 · What I\u0027ve Built', 'built.h2': 'What I\u0027ve built',
+    'built.mark': 'What I\u0027ve Built', 'built.h2': 'What I\u0027ve built',
     'jev.tag': 'Flagship', 'jev.name': 'Jev Chat Assistant',
     'jev.tagline': 'Read them first. Then reply.',
     'jev.desc': 'A conversation co-pilot on your phone. It reads between the lines, drafts three replies, and fills one in with a tap. Works with QQ, X DMs and Feishu.',
@@ -44,11 +44,13 @@
     'wa.tagline': 'Vocabulary practice, turned into a fight.',
     'wa.desc': 'Answer a word right and your hero strikes; three in a row fires the ultimate. Play two-player on one screen, or solo against the computer and through 50 levels. Runs in the browser, no download, no sign-up.',
     'wa.play': 'Play now', 'wa.src': 'v1 source',
-    'gm.tag': 'Collection · growing', 'gm.name': 'Fan-made Mini Games',
-    'gm.tagline': 'Weird little games. Tap and play.',
-    'gm.desc': 'Peel an egg with tweezers, cheat at reversi, cram people onto a rush-hour train... browser games made by people online, picked by Jiege. No download, no sign-up. 21 so far, and counting.',
-    'gm.go': 'Browse the games', 'gm.rec': 'Suggest a game',
-    'help.mark': 'Step 3 · How I Can Help', 'help.h2': 'What you can hand to me',
+    'hg.tag': 'Mini games · growing', 'hg.title': 'Weird little browser games. Tap and play.',
+    'hg.sub': 'No download, no sign-up.', 'hg.sub2': 'so far, and counting.',
+    'hg.random': 'Surprise me', 'hg.all': 'See all →',
+    'gt.h2': 'Fan-made mini games', 'gt.lead': 'Browser games made by people online, picked by Jiege. Tap a card to play on the maker\u0027s own site.',
+    'gt.page': 'Open as a page ↗',
+    'tk.h2': 'Talks', 'tk.lead': 'Talks from conferences and live streams, as slides you can flip through or download.',
+    'help.mark': 'How I Can Help', 'help.h2': 'What you can hand to me',
     'c.tag': 'Main', 'c.title': 'AI Consulting',
     'c.lead': 'You want to use AI but don\u0027t know where to start, or you\u0027ve hit a pitfall and want a shorter road.',
     'c.k1': 'Tools', 'c.v1': 'Claude Code, Codex, DeepSeek: what to pick and how to combine them',
@@ -60,7 +62,7 @@
     'o.k2': 'Custom', 'o.v2': 'Tools built around your workflow',
     'o.k3': 'Together', 'o.v3': 'Build it and ship it together',
     'o.price': 'Quoted per project', 'o.cta': 'Message me',
-    'talk.mark': 'Step 4 · Let\u0027s Talk', 'talk.h2': 'The steps are laid. Come on up.',
+    'talk.mark': 'Let\u0027s Talk', 'talk.h2': 'The steps are laid. Come on up.',
     'ct.wx': 'WeChat', 'ct.qr': 'WeChat QR', 'ct.todo': 'coming soon', 'ct.copy': 'Copy',
     'ct.note': 'Please mention why you\u0027re reaching out',
     'ct.mp': 'WeChat Official Account', 'ct.mpnote': 'Pitfall notes · AI work rules · open source you can install',
@@ -121,4 +123,38 @@
       copy(WX).then(function () { show(TOAST[current]); }, function () { show('WeChat: ' + WX); });
     });
   });
+
+  // 首页 Tab：网址里的 #home / #works / #games / #talks / #help 决定显示哪一块。
+  // 老链接里的 #built、#talk、#g-recommend 这类锚点，会先切到它所在的 Tab 再滚过去。
+  var TABS = ['home', 'works', 'games', 'talks', 'help'];
+  var panels = {};
+  TABS.forEach(function (t) { panels[t] = document.getElementById('tab-' + t); });
+  if (!panels.home) return;
+  var tabLinks = document.querySelectorAll('.site-links a[data-tab]');
+  function route() {
+    var key = decodeURIComponent(location.hash.replace(/^#/, '')).split(/[&?\/]/)[0];
+    var tab = TABS.indexOf(key) !== -1 ? key : null, target = null;
+    if (!tab && key) {
+      target = document.getElementById(key);
+      var p = target && target.closest('.tab-panel');
+      if (p) tab = p.id.replace('tab-', ''); else target = null;
+    }
+    tab = tab || 'home';
+    TABS.forEach(function (t) { panels[t].classList.toggle('on', t === tab); });
+    tabLinks.forEach(function (a) {
+      var on = a.getAttribute('data-tab') === tab;
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (target) target.scrollIntoView({ behavior: 'instant', block: 'start' });
+    else window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  window.addEventListener('hashchange', route);
+  // 已经在这个 Tab 上再点一次：回到顶上
+  tabLinks.forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (a.getAttribute('href') === location.hash) window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+  route();
 })();
