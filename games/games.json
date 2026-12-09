@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "updated": "2026-12-09",
+  "categories": [
+    { "id": "jieya", "name": "解压", "desc": "剥、洗、削、挤，看着就舒服" },
+    { "id": "shoucan", "name": "手残挑战", "desc": "手一抖就前功尽弃" },
+    { "id": "egao", "name": "恶搞", "desc": "正经人谁做这个" },
+    { "id": "yizhi", "name": "益智", "desc": "动点脑子" },
+    { "id": "duizhan", "name": "对战", "desc": "打电脑，或者拉个朋友" },
+    { "id": "fangsong", "name": "放松", "desc": "不比分，慢慢玩" }
+  ],
+  "games": [
+    {
+      "id": "word-arena-2", "sort": 1, "title": "单词擂台", "titleOriginal": "单词擂台",
+      "summary": "答对一题，英雄出一招，连对三题放大招；能两个人对打，也能打电脑闯 50 关。",
+      "category": "duizhan", "tags": ["双人", "有中文"],
+      "url": "https://jiegex.com/word-arena-2/", "cover": "covers/word-arena-2.jpg",
+      "authorName": "杰哥", "authorX": "jev_chat", "authorSite": "https://jiegex.com/", "sourceDomain": "jiegex.com",
+      "addedAt": "2026-12-09", "viaUrl": null, "status": "online", "own": true, "mobile": true
+    },
+    {
+      "id": "poop-challenge", "sort": 2, "title": "拉屎挑战", "titleOriginal": "うんこチャレンジ",
+      "summary": "蹲在日式蹲坑上，控制下蹲和前倾，把这件人生大事办成。",
+      "category": "egao", "tags": ["3D"],
+      "url": "https://x282665.com/games/poop-challenge/", "cover": "covers/poop-challenge.jpg",
+      "authorName": "トドネロ", "authorX": null, "authorSite": "https://x282665.com/", "sourceDomain": "x282665.com",
+      "addedAt": "2026-12-09", "viaUrl": "https://x.com/jev_chat/status/2130325178509119866", "status": "online", "own": false, "mobile": null
+    },
+    {
+      "id": "muki", "sort": 3, "title": "镊子剥鸡蛋", "titleOriginal": "ひとむき。",
+      "summary": "用镊子把煮鸡蛋的壳一片片夹下来，拉太猛会连蛋白一起扯掉，比用时和干净度。",
+      "category": "jieya", "tags": ["3D", "有中文", "排行榜"],
+      "url": "https://muki.hitorikoubou.com/", "cover": "covers/muki.jpg",
+      "authorName": "コツラボ", "authorX": "baga_king0", "authorSite": "https://hitorikoubou.com/", "sourceDomain": "hitorikoubou.com",
+      "addedAt": "2026-12-09", "viaUrl": "https://x.com/jev_chat/status/2130325178509119866", "status": "online", "own": false, "mobile": true
+    },
+    {
+      "id": "palette-master", "sort": 4, "title": "调色大师", "titleOriginal": "調色マスター",
+      "summary": "把几管颜料混在一起，调出目标颜色，每天还有一道每日挑战。",
+      "category": "yizhi", "tags": [],
+      "url": "https://x282665.com/games/palette-master/", "cover": "covers/palette-master.jpg",
+      "authorName": "トドネロ", "authorX": null, "authorSite": "https://x282665.com/", "sourceDomain": "x282665.com",
+      "addedAt": "2026-12-09", "viaUrl": "https://x.com/jev_chat/status/2130325178509119866", "status": "online", "own": false, "mobile": null
+    },
+    {
+      "id": "marugori", "sort": 5, "title": "削冰成圆球", "titleOriginal": "マルゴオリ",
+      "summary": "拿冰锥把吧台上的方冰削成透明圆冰球，按圆度、直径和透明度验收。",
+      "category": "jieya", "tags": ["有中文"],
+      "url": "https://se-n.com/marugori/", "cover": "covers/marugori.jpg",
+      "authorName": "se-n.com", "authorX": "hitomise_com", "authorSite": "https://se-n.com/", "sourceDomain": "se-n.com",
+      "addedAt": "2026-12-09", "viaUrl": "https://x.com/jev_chat/status/2130325178509119866", "status": "online", "own": false, "mobile": null
+    },
+    {
+      "id": "jet-dish-wash", "sort": 6, "title": "高压水枪洗盘子", "titleOriginal": "ジェット皿洗い",
+      "summary": "端起高压水枪，把一摞脏盘子冲干净，看几秒能洗完。",
+      "category": "jieya", "tags": ["3D"],
+      "url": "https://x282665.com/games/jet-dish-wash/", "cover": "covers/jet-dish-wash.jpg",
+      "authorName": "トドネロ", "authorX": null, "authorSite": "https://x282665.com/", "sourceDomain": "x282665.com",
+      "addedAt": "2026-12-09", "viaUrl": "https://x.com/jev_chat/status/2130325178509119866", "status": "online", "own": false, "mobile": null
+    },
+    {
+      "id": "block-puzzle", "sort": 7, "title": "方块拼图", "titleOriginal": "블록 퍼즐",
+      "summary": "把地上散落的积木拖进木托盘，把格子全部填满就过关，卡住了能看提示。",
+      "category": "yizhi", "tags": ["3D"],
+      "url": "https://aaffffffffff123-lang.github.io/block-puzzle/", "cover": "covers/block-puzzle.jpg",
+      "authorName": "혐규오락실", "authorX": null, "authorSite": "https://aaffffffffff123-lang.github.io/arcade/", "sourceDomain": "aaffffffffff123-lang.github.io",
+      "addedAt": "2026-12-09", "viaUrl": "https://x.com/jev_chat/status/2130325178509119866", "status": "online", "own": false, "mobile": null
+    },
+    {
+      "id": "ride-the-horse", "sort": 8, "title": "骑马模拟器", "titleOriginal": "乗馬シミュレーター",
+      "summary": "第一人称骑着马，在阳光树林和牧场里慢慢溜达。",
+      "category": "fangsong", "tags": ["3D"],
+      "url": "https://ride-the-horse.pages.dev/", "cover": "covers/ride-the-horse.jpg",
+      "authorName": "@zubububu", "authorX": "zubububu", "authorSite": null, "sourceDomain": "ride-the-horse.pages.dev",
+      "addedAt": "2026-12-09", "viaUrl": "https://x.com/jev_chat/status/2130325178509119866", "status": "online", "own": false, "mobile": null
+    },
+    {
+      "id": "soft-cream", "sort": 9, "title": "卷软冰淇淋", "titleOriginal": "ソフトクリームチャレンジ",
+      "summary": "按住转圈接冰淇淋，越卷越高，快倒之前松手算成绩，倒了就不算。",
+      "category": "shoucan", "tags": ["排行榜"],
+      "url": "https://hakairyuousinn.com/games/soft-cream/", "cover": "covers/soft-cream.jpg",
+      "authorName": "Hakai Games", "authorX": "hakairyuousinn", "authorSite": "https://hakairyuousinn.com/", "sourceDomain": "hakairyuousinn.com",
+      "addedAt": "2026-12-09", "viaUrl": "https://x.com/jev_chat/status/2130325178509119866", "status": "online", "own": false, "mobile": true
+    },
+    {
+      "id": "tesuri-kitaku", "sort": 10, "title": "滑扶手回家", "titleOriginal": "手すりで帰宅",
+      "summary": "顺着扶手一路滑回家。原站正在维护，恢复了再来玩。",
+      "category": "shoucan", "tags": [],
+      "url": "https://ritaritaland.com/games/tesuri-kitaku/", "cover": "covers/tesuri-kitaku.jpg",
+      "authorName": "リタリタランド", "authorX": null, "authorSite": "https://ritaritaland.com/", "sourceDomain": "ritaritaland.com",
+      "addedAt": "2026-12-09", "viaUrl": "https://x.com/jev_chat/status/2130325178509119866", "status": "maintenance", "own": false, "mobile": null
+    },
+    {
+      "id": "power-reversi-3d", "sort": 11, "title": "比力气黑白棋", "titleOriginal": "パワーリバーシ3D",
+      "summary": "3D 黑白棋，棋子要用力砸下去，连周围的子也一起震翻；能打电脑，也能两人对战。",
+      "category": "duizhan", "tags": ["3D", "双人"],
+      "url": "https://x282665.com/games/power-reversi-3d/", "cover": "covers/power-reversi-3d.jpg",
+      "authorName": "トドネロ", "authorX": null, "authorSite": "https://x282665.com/", "sourceDomain": "x282665.com",
+      "addedAt": "2026-12-09", "viaUrl": "https://x.com/jev_chat/status/2130325178509119866", "status": "online", "own": false, "mobile": null
+    },
+    {
+      "id": "dice-tower", "sort": 12, "title": "镊子堆骰子", "titleOriginal": "サイコロ積み",
+      "summary": "镊子一直在抖，一颗颗夹起骰子往上叠，塌了就结束，看你能叠几颗。",
+      "category": "shoucan", "tags": ["排行榜"],
+      "url": "https://waqk.jp/dice-tower/", "cover": "covers/dice-tower.jpg",
+      "authorName": "WAQK GAMES", "authorX": "WAQK12674", "authorSite": "https://waqk.jp/", "sourceDomain": "waqk.jp",
+      "addedAt": "2026-12-09", "viaUrl": "https://x.com/jev_chat/status/2130325178509119866", "status": "online", "own": false, "mobile": true
+    },
+    {
+      "id": "juice-shokunin", "sort": 13, "title": "调果汁颜色", "titleOriginal": "ジュース職人",
+      "summary": "照着样品杯，用几瓶糖浆兑出颜色一模一样的果汁。",
+      "category": "yizhi", "tags": [],
+      "url": "https://studioziver.com/games/day-031/", "cover": "covers/juice-shokunin.jpg",
+      "authorName": "Studio Ziver", "authorX": null, "authorSite": "https://studioziver.com/", "sourceDomain": "studioziver.com",
+      "addedAt": "2026-12-09", "viaUrl": "https://x.com/jev_chat/status/2130325178509119866", "status": "online", "own": false, "mobile": null
+    },
+    {
+      "id": "mada-noremasu", "sort": 14, "title": "往满员电车塞人", "titleOriginal": "満員電車に人を押し込むゲーム",
+      "summary": "发车之前，把站台上的乘客使劲塞进车厢，四班车看你一共能塞多少人。",
+      "category": "egao", "tags": [],
+      "url": "https://games.escape-safari.com/mada-noremasu/", "cover": "covers/mada-noremasu.jpg",
+      "authorName": null, "authorX": null, "authorSite": "https://escape-safari.com/", "sourceDomain": "escape-safari.com",
+      "addedAt": "2026-12-09", "viaUrl": "https://x.com/jev_chat/status/2130325178509119866", "status": "online", "own": false, "mobile": null
+    },
+    {
+      "id": "gotoubun", "sort": 15, "title": "蛋糕切五等份", "titleOriginal": "ゴトウブン",
+      "summary": "刀顺时针转个不停，点一下落刀，把一整个蛋糕切成五等份。",
+      "category": "shoucan", "tags": [],
+      "url": "https://se-n.com/gotoubun/", "cover": "covers/gotoubun.jpg",
+      "authorName": "se-n.com", "authorX": "hitomise_com", "authorSite": "https://se-n.com/", "sourceDomain": "se-n.com",
+      "addedAt": "2026-12-09", "viaUrl": "https://x.com/jev_chat/status/2130325178509119866", "status": "online", "own": false, "mobile": null
+    },
+    {
+      "id": "tada-noboru", "sort": 16, "title": "一直往上爬", "titleOriginal": "ただ登るだけ",
+      "summary": "在破烂堆成的高塔上一直往上爬，没有存档点，掉下去就从掉的地方接着爬。",
+      "category": "shoucan", "tags": ["3D", "排行榜"],
+      "url": "https://up.hitorikoubou.com/", "cover": "covers/tada-noboru.jpg",
+      "authorName": "コツラボ", "authorX": "baga_king0", "authorSite": "https://hitorikoubou.com/", "sourceDomain": "hitorikoubou.com",
+      "addedAt": "2026-12-09", "viaUrl": "https://x.com/jev_chat/status/2130325178509119866", "status": "online", "own": false, "mobile": null
+    },
+    {
+      "id": "masai-simulator", "sort": 17, "title": "马赛人", "titleOriginal": "マサイシミュレーター",
+      "summary": "演唱会前排一直往上蹦的“马赛人”模拟器：设好团员人数和应援色，放首歌跳起来，录屏分享。",
+      "category": "egao", "tags": ["3D"],
+      "url": "https://letsmasai.omanchos.com/", "cover": "covers/masai-simulator.jpg",
+      "authorName": "@otkrickey", "authorX": "otkrickey", "authorSite": null, "sourceDomain": "omanchos.com",
+      "addedAt": "2026-12-09", "viaUrl": "https://x.com/jev_chat/status/2130325178509119866", "status": "online", "own": false, "mobile": true
+    },
+    {
+      "id": "unagi", "sort": 18, "title": "单手抓鳗鱼", "titleOriginal": "うなぎ、つかみます。",
+      "summary": "单手抓滑溜溜的鳗鱼，抓在头后面才抓得稳，45 秒看能搬几条进桶。",
+      "category": "shoucan", "tags": ["3D", "有中文"],
+      "url": "https://nkworks-games.com/unagi-tsukamimasu/", "cover": "covers/unagi.jpg",
+      "authorName": "N.K. Works", "authorX": "vyaPudzd1E54661", "authorSite": "https://nkworks-games.com/", "sourceDomain": "nkworks-games.com",
+      "addedAt": "2026-12-09", "viaUrl": "https://x.com/jev_chat/status/2130325178509119866", "status": "online", "own": false, "mobile": null
+    },
+    {
+      "id": "musicbox", "sort": 19, "title": "八音盒制作器", "titleOriginal": "오르골 메이커",
+      "summary": "挑木料、金属件和铭牌，配一段旋律，做一个会响的八音盒，还能录成视频。",
+      "category": "fangsong", "tags": ["有中文"],
+      "url": "https://musicbox.sardina.love/", "cover": "covers/musicbox.jpg",
+      "authorName": "Sardina", "authorX": null, "authorSite": "https://sardina.love/", "sourceDomain": "sardina.love",
+      "addedAt": "2026-12-09", "viaUrl": "https://x.com/jev_chat/status/2130325178509119866", "status": "online", "own": false, "mobile": null
+    },
+    {
+      "id": "hanakakusen", "sort": 20, "title": "挤鼻头黑头", "titleOriginal": "鼻の角栓除去",
+      "summary": "给部长的鼻子做清洁：热毛巾敷一敷，粉刺针挤出来，再用湿巾擦干净。",
+      "category": "jieya", "tags": ["有中文"],
+      "url": "https://oichikonnyaku.com/hanakakusen/", "cover": "covers/hanakakusen.jpg",
+      "authorName": "大市こんにゃく", "authorX": "oichi_konnyaku", "authorSite": "https://oichikonnyaku.com/", "sourceDomain": "oichikonnyaku.com",
+      "addedAt": "2026-12-09", "viaUrl": "https://x.com/jev_chat/status/2130325178509119866", "status": "online", "own": false, "mobile": true
+    },
+    {
+      "id": "inchiki-reversi", "sort": 21, "title": "作弊黑白棋", "titleOriginal": "インチキリバーシ",
+      "summary": "趁对手不看偷偷翻子、偷子、挪子，被抓 5 次当场判负；对手也会作弊，看出来就喊“你作弊！”。",
+      "category": "duizhan", "tags": ["3D", "有中文"],
+      "url": "https://inchiki.hitorikoubou.com/", "cover": "covers/inchiki-reversi.jpg",
+      "authorName": "コツラボ", "authorX": "baga_king0", "authorSite": "https://hitorikoubou.com/", "sourceDomain": "hitorikoubou.com",
+      "addedAt": "2026-12-09", "viaUrl": "https://x.com/jev_chat/status/2130325178509119866", "status": "online", "own": false, "mobile": true
+    }
+  ]
+}

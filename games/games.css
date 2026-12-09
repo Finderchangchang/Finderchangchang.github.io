@@ -1,0 +1,156 @@
+/* 小游戏铺：配色、字体、按钮、导航、页脚都沿用主页的 style.css，这里只补这一页自己的版式。手机优先。 */
+
+/* style.css 给 html 和 body 都设了 overflow-x: hidden，body 会变成单独的滚动容器，导航和分类条就吸不住顶。
+   这一页改用 clip（不产生滚动容器）；老浏览器不认 clip 就退回 visible，首屏自己有 overflow: hidden 兜着。 */
+html, body { overflow-x: visible; overflow-x: clip; }
+
+/* 导航：和主页同一条，多一个「小游戏」高亮 */
+.g-links { display: flex; gap: 20px; margin-left: auto; font-size: 15px; color: var(--muted); }
+.g-links a:hover { color: var(--orange-deep); }
+.g-links a.on { color: var(--ink); font-weight: 700; position: relative; }
+.g-links a.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 3px; border-radius: 2px; background: var(--orange); }
+
+/* 首屏 */
+.g-hero { position: relative; overflow: hidden; background:
+  radial-gradient(60% 80% at 85% 20%, rgba(226, 119, 47, .14), transparent 70%),
+  radial-gradient(40% 60% at 10% 90%, rgba(183, 50, 43, .07), transparent 70%); }
+.g-hero-in { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; padding: 60px 0 48px; }
+.g-hero .eyebrow { margin-bottom: 18px; letter-spacing: 2px; }
+.g-hero h1 { font: 800 clamp(29px, 4.3vw, 54px)/1.25 var(--serif); letter-spacing: 1px; }
+.g-hero h1 .nb { white-space: nowrap; }
+.g-lead { font-family: var(--serif); font-size: clamp(16px, 1.7vw, 19px); line-height: 1.9; color: var(--charcoal); margin: 18px 0 26px; max-width: 30em; }
+.g-hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.dice { display: inline-block; font-size: 22px; line-height: 1; transition: transform .45s; }
+.btn:hover .dice { transform: rotate(200deg); }
+.g-meta { margin-top: 18px; color: var(--muted); font-size: 14px; }
+.g-meta b { font: 800 22px var(--serif); color: var(--orange-deep); margin-right: 2px; }
+
+/* 首屏右边：三张封面斜着叠，点了也能直接玩 */
+.g-fan { position: relative; height: 330px; }
+.g-fan .fc { position: absolute; width: 64%; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; border: 6px solid #fff; background: #F1E2CC;
+  box-shadow: 0 26px 44px -26px rgba(60, 40, 15, .55); transition: transform .25s; }
+.g-fan .fc img { width: 100%; height: 100%; object-fit: cover; }
+.g-fan .fc b { position: absolute; left: 8px; bottom: 8px; font: 700 13px var(--sans); color: #fff; background: rgba(38, 35, 31, .82); padding: 3px 10px; border-radius: 999px; }
+.g-fan .fc:nth-child(1) { left: 0; top: 34px; transform: rotate(-7deg); }
+.g-fan .fc:nth-child(2) { left: 20%; top: 0; transform: rotate(2deg); z-index: 2; }
+.g-fan .fc:nth-child(3) { right: 0; top: 118px; transform: rotate(7deg); z-index: 3; }
+.g-fan .fc:hover { transform: rotate(0) translateY(-6px) scale(1.03); z-index: 5; }
+
+/* 分类条：吸在导航下面，手机上横着滑 */
+.g-bar { position: sticky; top: 64px; z-index: 15; background: rgba(251, 243, 230, .93); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.g-chips { display: flex; gap: 8px; overflow-x: auto; padding: 11px 0; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.g-chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 6px 14px; font: 600 14px var(--sans); color: var(--charcoal); cursor: pointer; white-space: nowrap; transition: border-color .15s, background .15s; }
+.chip i { font-style: normal; font-weight: 500; font-size: 12px; color: var(--muted); margin-left: 4px; }
+.chip:hover { border-color: var(--orange); }
+.chip.on { background: var(--charcoal); border-color: var(--charcoal); color: #fff; }
+.chip.on i { color: #FFC089; }
+.chip-own { border-color: rgba(183, 50, 43, .45); color: var(--seal); }
+.chip-own.on { background: var(--seal); border-color: var(--seal); }
+
+/* 游戏卡片 */
+.g-list { padding: 18px 0 30px; }
+.g-cat-desc { color: var(--muted); font-size: 14px; margin-bottom: 12px; min-height: 1.7em; }
+.g-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.g-loading { grid-column: 1 / -1; color: var(--muted); padding: 40px 0; text-align: center; }
+
+.gc { position: relative; display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+  box-shadow: 0 14px 30px -24px rgba(60, 40, 15, .5); transition: transform .18s, box-shadow .18s, border-color .18s; }
+.gc:hover { transform: translateY(-3px); border-color: var(--orange); box-shadow: var(--shadow); }
+.gc-cover { position: relative; aspect-ratio: 16 / 10; background: #F1E2CC; overflow: hidden; }
+.gc-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.gc:hover .gc-cover img { transform: scale(1.04); }
+.gc-no { position: absolute; left: 8px; top: 8px; font: 800 12px/1 var(--serif); letter-spacing: .5px; color: #fff; background: rgba(38, 35, 31, .8); padding: 5px 8px; border-radius: 6px; }
+.gc-cat { position: absolute; right: 8px; top: 8px; font: 700 11px/1 var(--sans); color: var(--ink); background: rgba(255, 250, 242, .94); padding: 5px 9px; border-radius: 999px; }
+.gc-body { display: flex; flex-direction: column; flex: 1; padding: 10px 11px 11px; }
+.gc-title { font: 800 16px/1.35 var(--serif); }
+.gc-orig { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gc-sum { margin-top: 5px; font-size: 13px; line-height: 1.6; color: var(--charcoal); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.gc-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; }
+.gc-tags span { font-size: 11px; line-height: 1.6; padding: 0 7px; border-radius: 4px; background: var(--orange-soft); color: var(--orange-deep); }
+.gc-tags span.zh { background: #E2EDDA; color: #3B6627; }
+.gc-main { padding-bottom: 9px; }
+.gc-foot { display: flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 12px; color: var(--muted); }
+.gc-by { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gc-go { flex: none; font-weight: 700; color: var(--orange-deep); }
+
+/* 原站维护中：变灰，照样能点过去看 */
+.gc-off .gc-cover img { filter: grayscale(1) opacity(.65); }
+.gc-off .gc-cover::after { content: "原站维护中"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-6deg); font: 800 14px var(--serif); color: var(--seal); border: 2px solid var(--seal); padding: 3px 10px; border-radius: 6px; background: rgba(255, 250, 242, .9); }
+.gc-off .gc-go { color: var(--muted); }
+
+/* 杰哥自制：深色大卡，占一整行（宽屏占两格） */
+.gc-own { grid-column: 1 / -1; background: linear-gradient(150deg, #4A3527, var(--charcoal) 62%); border-color: var(--orange); color: #fff; }
+.gc-own .gc-title { font-size: 22px; color: #fff; }
+.gc-own .gc-orig { color: #CFC3B3; }
+.gc-own .gc-sum { color: #F3EBDF; font-size: 14px; -webkit-line-clamp: 4; }
+.gc-own .gc-foot { color: #CFC3B3; border-top-color: #5A534B; }
+.gc-own .gc-go { color: #FFC089; }
+.gc-own .gc-tags span { background: rgba(255, 192, 137, .16); color: #FFC089; }
+.gc-own .gc-tags span.zh { background: rgba(180, 220, 160, .16); color: #BFE3A8; }
+.gc-own .gc-no { background: var(--seal); font-family: var(--sans); }
+.gc-own .gc-body { padding: 14px 16px 15px; }
+
+/* 合集来历 + 杰哥 */
+.g-about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; margin-top: 30px; }
+.g-story { padding: 24px 26px; }
+.g-story h2 { font: 800 22px var(--serif); margin-bottom: 10px; }
+.g-story p { font-size: 15px; color: var(--charcoal); margin-bottom: 8px; }
+.g-me { display: flex; gap: 16px; align-items: flex-start; padding: 22px; }
+.g-avatar { width: 72px; height: 72px; flex: none; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--orange); object-fit: cover; }
+.g-me-name { font: 800 18px var(--serif); }
+.g-me p { font-size: 14px; color: var(--muted); margin: 4px 0 12px; }
+.g-me-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.g-me-links a { font-size: 13px; font-weight: 600; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 12px; }
+.g-me-links a:hover { border-color: var(--orange); color: var(--orange-deep); }
+
+/* 推荐一款 */
+.g-recommend { margin-top: 18px; scroll-margin-top: 140px; }
+.g-rec-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 24px; padding: 26px 28px; border-radius: var(--radius); border: 1px solid var(--orange); background: linear-gradient(150deg, #4A3527, var(--charcoal) 62%); color: #fff; }
+.g-rec-in h2 { font: 800 22px/1.4 var(--serif); }
+.g-rec-in p { margin-top: 6px; font-size: 15px; color: #E9DFD2; max-width: 40em; }
+.g-rec-in b { color: #FFC089; }
+.g-rec-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.g-rec-in .btn-ghost { color: #fff; border-color: rgba(255, 255, 255, .7); }
+
+.g-legal { margin-top: 26px; margin-bottom: 48px; padding-top: 16px; border-top: 1px dashed var(--line); font-size: 12.5px; line-height: 1.8; color: var(--muted); }
+
+/* 平板起：三列；宽屏：四列，自制卡占两格、左图右文 */
+@media (min-width: 640px) {
+  .g-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .gc-body { padding: 12px 14px 13px; }
+  .gc-title { font-size: 17px; }
+  .gc-own { grid-column: span 2; flex-direction: row; }
+  .gc-own .gc-cover { width: 54%; flex: none; aspect-ratio: auto; min-height: 100%; }
+  .gc-own .gc-body { padding: 18px 20px; }
+}
+@media (min-width: 1000px) {
+  .g-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+}
+
+/* 手机 */
+@media (max-width: 860px) {
+  .nav-in { gap: 12px; }
+  .brand-name { display: none; }
+  .g-links { gap: 16px; font-size: 14px; }
+  .g-hero-in { grid-template-columns: 1fr; gap: 16px; padding: 24px 0 18px; }
+  .g-hero .eyebrow { margin-bottom: 12px; font-size: 12px; padding: 2px 12px; }
+  .g-lead { font-size: 15px; line-height: 1.8; margin: 12px 0 18px; }
+  .g-hero-cta .btn { padding: 10px 18px; font-size: 15px; }
+  .g-meta { margin-top: 12px; }
+  .g-fan { height: 150px; max-width: 420px; width: 100%; margin: 0 auto; }
+  .g-fan .fc { width: 50%; border-width: 3px; border-radius: 9px; }
+  .g-fan .fc:nth-child(1) { left: 2%; top: 14px; }
+  .g-fan .fc:nth-child(2) { left: 25%; }
+  .g-fan .fc:nth-child(3) { right: 2%; top: 52px; }
+  .g-fan .fc b { font-size: 11px; padding: 2px 8px; left: 6px; bottom: 6px; }
+  .g-fan .fc b { font-size: 12px; }
+  .g-about { grid-template-columns: 1fr; }
+  .g-rec-in { padding: 22px 20px; }
+}
+@media (max-width: 400px) {
+  .g-links a.hide-xs { display: none; }
+  .gc-title { font-size: 15px; }
+  .gc-sum { font-size: 12.5px; }
+  .gc-foot { font-size: 11.5px; }
+}
