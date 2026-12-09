@@ -14,8 +14,8 @@
 <meta property="og:url" content="https://jiegex.com/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="style.css?v=20261209d">
-<link rel="stylesheet" href="games/games.css?v=20261209d">
+<link rel="stylesheet" href="style.css?v=20261209e">
+<link rel="stylesheet" href="games/games.css?v=20261209e">
 <script defer src="https://umami.jisikeji.cn/script.js" data-website-id="4008490b-d4af-4139-81b4-751cd2e14dd3" data-domains="jiegex.com,www.jiegex.com"></script>
 </head>
 <body>
@@ -156,12 +156,51 @@
 
   <!-- 小游戏：和 games/ 独立页同一份数据（games/games.json） -->
   <div class="tab-panel" id="tab-games">
-    <section class="wrap tab-head">
-      <p class="eyebrow">VIBE CODING · 小游戏铺</p>
-      <h2 data-i18n="gt.h2">网友做的脑洞小游戏</h2>
-      <p class="sec-lead"><span data-i18n="gt.lead">杰哥挑好玩的收进来，点卡片直接去作者的网站玩。已收</span> <b class="g-count">58</b> <span data-i18n="hg.sub2">款，持续收录。</span></p>
-      <div class="hg-cta">
-        <button class="btn btn-primary g-random" type="button" data-from="tab-random"><span class="dice" aria-hidden="true">⚄</span><span data-i18n="hg.random">随便来一款</span></button>
+    <!-- 大头图：左边「随便来一款」摇号机，右边杰哥自己做的单词擂台。摇号机由 games/games.js 填 -->
+    <section class="wrap gx">
+      <div class="gx-head">
+        <div>
+          <p class="eyebrow">VIBE CODING · 小游戏铺</p>
+          <h2 data-i18n="gt.h2">脑洞小游戏，点开就玩</h2>
+          <p class="sec-lead" data-i18n="gt.lead">网友做的脑洞小游戏，加上杰哥自己做的单词擂台。不用下载，不用注册，持续收录。</p>
+        </div>
+        <ul class="gx-stats" aria-label="收录情况">
+          <li><b class="g-count">58</b><span data-i18n="gx.st1">款游戏</span></li>
+          <li><b id="gx-makers">40</b><span data-i18n="gx.st2">位作者</span></li>
+          <li><b id="gx-zh">15</b><span data-i18n="gx.st3">款有中文</span></li>
+        </ul>
+      </div>
+      <div class="gx-grid">
+        <div class="gx-slot" id="gx-slot">
+          <div class="gx-top">
+            <span class="gx-label"><span class="dice" aria-hidden="true">⚄</span><span data-i18n="hg.random">随便来一款</span></span>
+            <span class="gx-hint" data-i18n="gx.hint">不知道玩啥？摇一下，摇到哪款玩哪款</span>
+          </div>
+          <a class="gx-screen" id="gx-screen" href="#games" target="_blank" rel="noopener" data-umami-event="game-play" data-umami-event-from="slot-cover">
+            <img id="gx-img" src="games/covers/poop-challenge.jpg" alt="" width="640" height="400">
+            <span class="gx-no" id="gx-no"></span><span class="gx-cat" id="gx-cat"></span>
+          </a>
+          <div class="gx-info">
+            <b class="gx-title" id="gx-title">游戏加载中……</b>
+            <p class="gx-sum" id="gx-sum"></p>
+            <small class="gx-by" id="gx-by"></small>
+          </div>
+          <div class="gx-actions">
+            <button class="btn btn-primary gx-roll" id="gx-roll" type="button" data-umami-event="games-roll"><span class="dice" aria-hidden="true">⚄</span><span data-i18n="gx.roll">摇一款</span></button>
+            <a class="btn gx-go" id="gx-go" href="#games" target="_blank" rel="noopener" data-umami-event="game-play" data-umami-event-from="slot"><span data-i18n="gx.go">就玩这款</span> ↗</a>
+          </div>
+        </div>
+        <article class="gx-own">
+          <a class="gx-own-art" href="word-arena-2/" data-umami-event="arena-play" data-umami-event-v="2" data-umami-event-from="games-tab"><img src="assets/word-arena.jpg" alt="单词擂台 主视觉"><span class="gx-own-badge" data-i18n="gx.ownTag">杰哥自制</span></a>
+          <div class="gx-own-body">
+            <h3><span data-i18n="wa.name">单词擂台</span><small data-i18n="wa.tagline">背单词，打起来了。</small></h3>
+            <p data-i18n="gx.ownDesc">答对一题，英雄出一招；连对三题放大招。两个人对打，或者一个人闯 50 关。</p>
+            <div class="gx-own-cta">
+              <a class="btn btn-primary" href="word-arena-2/" data-i18n="wa.play" data-umami-event="arena-play" data-umami-event-v="2" data-umami-event-from="games-tab-btn">打开就玩</a>
+              <a class="btn btn-ghost" href="#arena" data-i18n="gx.zone" data-umami-event="home-tab" data-umami-event-tab="arena" data-umami-event-from="games-tab">擂台专区 →</a>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
     <div class="g-bar" id="g-bar">
@@ -360,7 +399,7 @@
 </footer>
 
 <div class="toast" id="toast"></div>
-<script src="main.js?v=20261209d"></script>
-<script src="games/games.js?v=20261209d" data-page="home"></script>
+<script src="main.js?v=20261209e"></script>
+<script src="games/games.js?v=20261209e" data-page="home"></script>
 </body>
 </html>

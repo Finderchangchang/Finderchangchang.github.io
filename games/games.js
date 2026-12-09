@@ -73,6 +73,7 @@
     }
     buildFan();
     buildStrip();
+    buildSlot();
   }
 
   function select(id, fromClick) {
@@ -167,6 +168,69 @@
     strip.addEventListener('scroll', arrows, { passive: true });
     window.addEventListener('resize', arrows);
     arrows();
+  }
+
+  // 小游戏 Tab 的摇号机：先随机摆好一款，点「摇一款」封面转一阵，停在新的一款上
+  function buildSlot() {
+    var zh = document.getElementById('gx-zh'), makers = document.getElementById('gx-makers');
+    if (zh) zh.textContent = games.filter(function (g) { return hasTag(g, '有中文'); }).length;
+    if (makers) {
+      var seen = {};
+      games.forEach(function (g) { if (!g.own) seen[g.authorName || g.sourceDomain] = 1; });
+      makers.textContent = Object.keys(seen).length;
+    }
+    var slot = document.getElementById('gx-slot');
+    if (!slot) return;
+    var pool = games.filter(function (g) { return g.status === 'online'; });
+    if (!pool.length) return;
+    function $(id) { return document.getElementById(id); }
+    var img = $('gx-img'), screen = $('gx-screen'), go = $('gx-go'), roll = $('gx-roll');
+    var cur = null, busy = false, warm = [];
+    function any() { return pool[Math.floor(Math.random() * pool.length)]; }
+    function other() { var g; do { g = any(); } while (pool.length > 1 && g === cur); return g; }
+    function aim(a, g) {
+      a.href = g.url;
+      if (g.own) a.removeAttribute('target'); else a.target = '_blank';
+      a.setAttribute('data-umami-event-game', g.id);
+    }
+    function show(g, land) {
+      img.src = g._cover; img.alt = g.title + ' 游戏画面';
+      $('gx-no').textContent = g.own ? '杰哥自制' : no(g);
+      $('gx-cat').textContent = g._cat || '';
+      $('gx-title').textContent = g.title;
+      if (!land) return;
+      cur = g;
+      $('gx-sum').textContent = g.summary;
+      $('gx-by').textContent = byline(g);
+      aim(screen, g); aim(go, g);
+    }
+    // 转的时候要换封面，先悄悄载好一批，免得闪白
+    function preload() {
+      if (warm.length) return;
+      for (var i = 0; i < 12; i++) { var g = any(); new Image().src = g._cover; warm.push(g); }
+    }
+    show(other(), true);
+    roll.addEventListener('pointerenter', preload);
+    setTimeout(preload, 3000);
+    roll.addEventListener('click', function () {
+      if (busy) return;
+      preload();
+      var target = other();
+      new Image().src = target._cover;
+      var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var steps = still ? 0 : 10, i = 0, delay = 50;
+      busy = true; slot.classList.add('rolling');
+      (function tick() {
+        if (i < steps) {
+          show(warm[i % warm.length], false);
+          i += 1; delay *= 1.16;
+          setTimeout(tick, delay);
+          return;
+        }
+        show(target, true);
+        slot.classList.remove('rolling'); busy = false;
+      })();
+    });
   }
 
   // 随便来一款：只在能玩的里面挑

@@ -163,3 +163,76 @@
   .gs b { font-size: 14px; padding: 6px 8px 0; }
   .gs small { font-size: 11.5px; padding: 0 8px 7px; }
 }
+
+/* ===== 小游戏 Tab 大头图（2026-12-09）：左摇号机，右单词擂台 ===== */
+.gx { padding: 36px 0 26px; }
+.gx-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 22px; }
+.gx-head .eyebrow { margin-bottom: 14px; letter-spacing: 2px; }
+.gx-head h2 { font: 800 clamp(30px, 4vw, 46px)/1.2 var(--serif); margin-bottom: 10px; }
+.gx-head .sec-lead { margin: 0; max-width: 34em; }
+.gx-stats { display: flex; gap: 10px; list-style: none; padding: 0; margin: 0; flex: none; }
+.gx-stats li { display: flex; flex-direction: column; align-items: center; min-width: 88px; padding: 10px 12px 8px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; }
+.gx-stats b { font: 800 28px/1.1 var(--serif); color: var(--orange-deep); }
+.gx-stats span { font-size: 13px; color: var(--muted); }
+.gx-grid { display: grid; grid-template-columns: 1.18fr 1fr; gap: 20px; align-items: stretch; }
+
+.gx-slot { display: flex; flex-direction: column; gap: 14px; padding: 18px; border-radius: 20px; color: #fff;
+  background: radial-gradient(120% 90% at 0% 0%, #4A3A2C 0%, #2F2B27 55%, #221F1C 100%);
+  box-shadow: 0 30px 60px -36px rgba(40, 25, 10, .8), inset 0 0 0 1px rgba(255, 255, 255, .06); }
+.gx-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.gx-label { display: inline-flex; align-items: center; gap: 8px; font: 800 22px/1.2 var(--serif); }
+.gx-label .dice { color: #FFB877; font-size: 26px; }
+.gx-hint { font-size: 13px; color: rgba(255, 255, 255, .62); }
+.gx-screen { position: relative; display: block; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; background: #171513;
+  box-shadow: 0 0 0 3px rgba(255, 184, 119, .35), 0 0 32px -6px rgba(226, 119, 47, .55); }
+.gx-screen img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s, filter .2s; }
+.gx-screen:hover img { transform: scale(1.03); }
+.gx-slot.rolling .gx-screen img { filter: blur(2px) saturate(1.3); transform: scale(1.04); }
+.gx-no, .gx-cat { position: absolute; top: 10px; font: 800 12px/1 var(--serif); padding: 6px 9px; border-radius: 7px; }
+.gx-no { left: 10px; color: #fff; background: rgba(38, 35, 31, .82); }
+.gx-cat { right: 10px; color: var(--ink); background: rgba(255, 250, 242, .95); border-radius: 999px; font-family: var(--sans); font-weight: 700; }
+.gx-no:empty, .gx-cat:empty { display: none; }
+.gx-info { min-height: 92px; }
+.gx-title { display: block; font: 800 22px/1.3 var(--serif); margin-bottom: 4px; }
+.gx-sum { font-size: 14.5px; line-height: 1.6; color: rgba(255, 255, 255, .8); margin: 0 0 4px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.gx-by { font-size: 12.5px; color: rgba(255, 255, 255, .5); }
+.gx-slot.rolling .gx-sum, .gx-slot.rolling .gx-by { opacity: .35; }
+.gx-actions { display: flex; gap: 10px; }
+.gx-actions .btn { flex: 1; padding: 13px 18px; font-size: 17px; }
+.gx-roll .dice { display: inline-block; font-size: 20px; }
+.gx-slot.rolling .gx-roll .dice { animation: gx-spin .5s linear infinite; }
+.gx-go { background: #fff; color: var(--ink); }
+.gx-go:hover { background: var(--orange-soft); }
+@keyframes gx-spin { to { transform: rotate(360deg); } }
+
+.gx-own { display: flex; flex-direction: column; border-radius: 20px; overflow: hidden; background: var(--paper);
+  border: 2px solid var(--seal); box-shadow: var(--shadow); }
+.gx-own-art { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; }
+.gx-own-art img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.gx-own-art:hover img { transform: scale(1.03); }
+.gx-own-badge { position: absolute; left: 12px; top: 12px; font: 800 13px/1 var(--serif); color: #fff; background: var(--seal); padding: 7px 10px; border-radius: 7px; }
+.gx-own-body { display: flex; flex-direction: column; gap: 10px; padding: 16px 18px 18px; flex: 1; }
+.gx-own-body h3 { font: 800 26px/1.25 var(--serif); margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
+.gx-own-body h3 small { font: 700 16px var(--serif); color: var(--orange-deep); }
+.gx-own-body p { font-size: 14.5px; line-height: 1.65; color: var(--charcoal); margin: 0; }
+.gx-own-cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; }
+.gx-own-cta .btn { padding: 10px 20px; font-size: 15px; }
+
+@media (max-width: 860px) {
+  .gx { padding: 24px 0 18px; }
+  .gx-head { flex-direction: column; align-items: stretch; gap: 16px; margin-bottom: 16px; }
+  .gx-stats li { flex: 1; min-width: 0; }
+  .gx-stats b { font-size: 24px; }
+  .gx-grid { grid-template-columns: 1fr; gap: 16px; }
+  .gx-slot { padding: 14px; border-radius: 16px; }
+  .gx-label { font-size: 19px; }
+  .gx-title { font-size: 19px; }
+  .gx-actions .btn { padding: 12px 10px; font-size: 16px; }
+  .gx-own { border-radius: 16px; }
+  .gx-own-art { aspect-ratio: 16 / 8; }
+  .gx-own-body h3 { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gx-slot.rolling .gx-roll .dice { animation: none; }
+}
