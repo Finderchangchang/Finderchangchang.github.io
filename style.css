@@ -296,3 +296,17 @@ blockquote { margin-top: 26px; padding: 18px 22px; border-left: 4px solid var(--
   .stats-flat { margin-bottom: 44px; }
 }
 
+/* 单词擂台专区（2026-12-09） */
+.arena-hero h2 { font: 800 clamp(30px, 3.6vw, 42px)/1.25 var(--serif); margin-bottom: 4px; }
+.arena-hero .work-links { flex-wrap: wrap; }
+.arena-mods-head { margin-top: 48px; }
+.arena-mods-head h2 { margin-bottom: 8px; }
+.arena-mods-head .sec-lead { margin: 0 0 20px; }
+.arena-mods.g-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.arena-invite { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 10px; padding: 22px; border: 1.5px dashed var(--orange); border-radius: var(--radius); background: rgba(255, 250, 242, .7); }
+.arena-invite b { font: 800 19px/1.35 var(--serif); }
+.arena-invite p { font-size: 14px; color: var(--charcoal); }
+.arena .g-legal { margin-bottom: 8px; }
+@media (max-width: 860px) {
+  .arena-mods-head { margin-top: 36px; }
+}

@@ -13,8 +13,8 @@
 <meta property="og:image" content="https://jiegex.com/assets/banner.jpg">
 <meta property="og:url" content="https://jiegex.com/">
 <link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="style.css?v=20261209c">
-<link rel="stylesheet" href="games/games.css?v=20261209c">
+<link rel="stylesheet" href="style.css?v=20261209d">
+<link rel="stylesheet" href="games/games.css?v=20261209d">
 <script defer src="https://umami.jisikeji.cn/script.js" data-website-id="4008490b-d4af-4139-81b4-751cd2e14dd3" data-domains="jiegex.com,www.jiegex.com"></script>
 </head>
 <body>
@@ -26,6 +26,7 @@
       <a href="#home" data-tab="home" class="on" aria-current="page" data-i18n="nav.home">主页</a>
       <a href="#works" data-tab="works" data-i18n="nav.works" data-umami-event="home-tab" data-umami-event-tab="works">作品</a>
       <a href="#games" data-tab="games" data-i18n="nav.games" data-umami-event="home-tab" data-umami-event-tab="games">小游戏</a>
+      <a href="#arena" data-tab="arena" data-i18n="nav.arena" data-umami-event="home-tab" data-umami-event-tab="arena">擂台</a>
       <a href="#talks" data-tab="talks" data-i18n="nav.talks" data-umami-event="home-tab" data-umami-event-tab="talks">讲稿</a>
       <a href="#help" data-tab="help" data-i18n="nav.help" data-umami-event="home-tab" data-umami-event-tab="help">合作</a>
     </nav>
@@ -37,7 +38,7 @@
 
 <main id="top">
 
-  <!-- 首页是 Tab：主页 / 作品 / 小游戏 / 讲稿 / 合作，main.js 按网址里的 #home、#works 这类标记切换 -->
+  <!-- 首页是 Tab：主页 / 作品 / 小游戏 / 擂台 / 讲稿 / 合作，main.js 按网址里的 #home、#works 这类标记切换 -->
   <div class="tab-panel on" id="tab-home">
   <section class="hero">
     <div class="wrap hero-in">
@@ -143,7 +144,7 @@
           <p data-i18n="wa.desc">答对一题，英雄出一招；连对三题放大招。能两个人对打，也能一个人打电脑、闯 50 关。打开网页就能玩，不用下载，不用注册。</p>
           <div class="work-links">
             <a class="btn btn-primary" href="word-arena-2/" data-i18n="wa.play">打开就玩</a>
-            <a class="btn btn-ghost" href="https://github.com/Finderchangchang/word-arena" target="_blank" rel="noopener" data-i18n="wa.src">第一版源码</a>
+            <a class="btn btn-ghost" href="#arena" data-i18n="wa.zone" data-umami-event="home-tab" data-umami-event-tab="arena" data-umami-event-from="works">专区 · 网友魔改 →</a>
           </div>
         </div>
         <div class="work-media wide"><img src="assets/word-arena.jpg" alt="单词擂台 主视觉"></div>
@@ -185,6 +186,50 @@
       </div>
     </section>
     <p class="wrap g-legal">收录的游戏都是原作者的作品，版权归作者所有。这里只放链接，点开是作者自己的网站，本站不转载任何代码、美术和音效。作者不想被收录，加微信 jskjkf007 或在 X 私信 @jev_chat，收到就下架。</p>
+  </div>
+
+  <!-- 单词擂台专区：官方两版 + 网友魔改。加一个魔改版 = 在 arena-mods 里照样子加一张卡 -->
+  <div class="tab-panel" id="tab-arena">
+    <section class="sec sec-tint arena">
+      <div class="wrap">
+        <article class="card work work-main arena-hero">
+          <div class="work-media"><img src="assets/word-arena.jpg" alt="单词擂台 主视觉"></div>
+          <div class="work-body">
+            <span class="tag" data-i18n="ar.tag">单词擂台 · 专区</span>
+            <h2 data-i18n="wa.name">单词擂台</h2>
+            <p class="tagline" data-i18n="wa.tagline">背单词，打起来了。</p>
+            <p data-i18n="wa.desc">答对一题，英雄出一招；连对三题放大招。能两个人对打，也能一个人打电脑、闯 50 关。打开网页就能玩，不用下载，不用注册。</p>
+            <div class="work-links">
+              <a class="btn btn-primary" href="word-arena-2/" data-i18n="wa.play" data-umami-event="arena-play" data-umami-event-v="2">打开就玩</a>
+              <a class="btn btn-ghost" href="word-arena/" data-i18n="ar.v1" data-umami-event="arena-play" data-umami-event-v="1">玩第一版</a>
+              <a class="btn btn-ghost" href="https://github.com/Finderchangchang/word-arena" target="_blank" rel="noopener" data-i18n="wa.src">第一版源码</a>
+            </div>
+            <p class="fine" data-i18n="ar.note">第一版开源（单个网页文件），拿去改成自己的版本都行。</p>
+          </div>
+        </article>
+
+        <div class="arena-mods-head">
+          <h2 data-i18n="ar.mods">网友魔改</h2>
+          <p class="sec-lead" data-i18n="ar.modsLead">有人拿单词擂台改出了自己的版本。点开是改编者自己的网站。</p>
+        </div>
+        <div class="g-grid arena-mods">
+          <a class="gc" href="https://leitai.it-ai.top/" target="_blank" rel="noopener" data-umami-event="arena-mod" data-umami-event-mod="leitai">
+            <div class="gc-cover"><img src="assets/mod-leitai.jpg" alt="越语擂台 游戏画面" loading="lazy" width="640" height="400"><span class="gc-no">网友魔改</span><span class="gc-cat">越南语</span></div>
+            <div class="gc-body"><div class="gc-main">
+              <div class="gc-title">越语擂台</div><div class="gc-orig" lang="vi">Lôi Đài Tiếng Việt</div>
+              <p class="gc-sum">把单词换成了越南语 ↔ 中文：中国人学越语、越南人学中文，单人闯关、双人对战，还能自己管词库。</p>
+              <div class="gc-tags"><span class="zh">有中文</span><span>双人</span><span>越南语</span></div>
+            </div><div class="gc-foot"><span class="gc-by">网友魔改 · leitai.it-ai.top</span><span class="gc-go">去玩 ↗</span></div></div>
+          </a>
+          <div class="arena-invite">
+            <b data-i18n="ar.inviteT">你也改了一版？</b>
+            <p data-i18n="ar.inviteP">换成日语、韩语、考研词、医学词都行。把链接发给杰哥，收进这里，署上你的名字。</p>
+            <button class="btn btn-primary copy-wx" data-wx="jskjkf007" data-i18n="ar.inviteBtn" data-umami-event="games-wechat" data-umami-event-from="arena">复制微信号</button>
+          </div>
+        </div>
+        <p class="g-legal" data-i18n="ar.legal">魔改版本归改编者所有，这里只放链接，点开是改编者自己的网站。不想被收录，加微信 jskjkf007 或在 X 私信 @jev_chat，收到就下架。</p>
+      </div>
+    </section>
   </div>
 
   <!-- 讲稿 -->
@@ -315,7 +360,7 @@
 </footer>
 
 <div class="toast" id="toast"></div>
-<script src="main.js?v=20261209c"></script>
-<script src="games/games.js?v=20261209c" data-page="home"></script>
+<script src="main.js?v=20261209d"></script>
+<script src="games/games.js?v=20261209d" data-page="home"></script>
 </body>
 </html>

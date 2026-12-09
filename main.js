@@ -6,7 +6,7 @@
   var EN = {
     'meta.title': 'Jiege · AI Field Notes — A stepping stone for your long road',
     'brand': 'Jiege · AI Field Notes',
-    'nav.home': 'Home', 'nav.works': 'Work', 'nav.games': 'Games', 'nav.talks': 'Talks', 'nav.help': 'Hire me', 'nav.wx': 'WeChat',
+    'nav.home': 'Home', 'nav.works': 'Work', 'nav.games': 'Games', 'nav.arena': 'Arena', 'nav.talks': 'Talks', 'nav.help': 'Hire me', 'nav.wx': 'WeChat',
     'hero.eyebrow': 'Jiege · AI Field Notes',
     'hero.h1': 'Let me be the step.<br>You go the distance.',
     'hero.lead': 'Thirteen years of code, eight years leading teams. Now AI is my crew, and every detour I took becomes a step for you.',
@@ -43,7 +43,12 @@
     'wa.tag': 'Mini game · 2026.12', 'wa.name': 'Word Arena',
     'wa.tagline': 'Vocabulary practice, turned into a fight.',
     'wa.desc': 'Answer a word right and your hero strikes; three in a row fires the ultimate. Play two-player on one screen, or solo against the computer and through 50 levels. Runs in the browser, no download, no sign-up.',
-    'wa.play': 'Play now', 'wa.src': 'v1 source',
+    'wa.play': 'Play now', 'wa.src': 'v1 source', 'wa.zone': 'Arena hub · fan remixes →',
+    'ar.tag': 'Word Arena · hub', 'ar.v1': 'Play v1', 'ar.note': 'v1 is open source (a single web page). Take it and make your own version.',
+    'ar.mods': 'Fan remixes', 'ar.modsLead': 'People have taken Word Arena and made their own versions. Each link opens the remixer\u0027s own site.',
+    'ar.inviteT': 'Made your own version?', 'ar.inviteP': 'Japanese, Korean, exam words, medical terms, anything goes. Send Jiege the link and it goes up here with your name on it.',
+    'ar.inviteBtn': 'Copy WeChat ID',
+    'ar.legal': 'Remixes belong to their makers. We only link to them. If you\u0027d rather not be listed, message jskjkf007 on WeChat or @jev_chat on X and it comes down.',
     'hg.tag': 'Mini games · growing', 'hg.title': 'Weird little browser games. Tap and play.',
     'hg.sub': 'No download, no sign-up.', 'hg.sub2': 'so far, and counting.',
     'hg.random': 'Surprise me', 'hg.all': 'See all →',
@@ -124,9 +129,9 @@
     });
   });
 
-  // 首页 Tab：网址里的 #home / #works / #games / #talks / #help 决定显示哪一块。
+  // 首页 Tab：网址里的 #home / #works / #games / #arena / #talks / #help 决定显示哪一块。
   // 老链接里的 #built、#talk、#g-recommend 这类锚点，会先切到它所在的 Tab 再滚过去。
-  var TABS = ['home', 'works', 'games', 'talks', 'help'];
+  var TABS = ['home', 'works', 'games', 'arena', 'talks', 'help'];
   var panels = {};
   TABS.forEach(function (t) { panels[t] = document.getElementById('tab-' + t); });
   if (!panels.home) return;
