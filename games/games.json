@@ -806,6 +806,28 @@
       "status": "online",
       "own": false,
       "mobile": null
+    },
+    {
+      "id": "unchi",
+      "sort": 37,
+      "title": "听奶奶口令拉屎",
+      "titleOriginal": "う〜〜〜んち！",
+      "summary": "云上的奶奶喊「う～～～」就按住使劲，喊「んち！」就松手；拉出来的便便叠成塔，爬上去见奶奶。记得开声音。",
+      "category": "egao",
+      "tags": [
+        "要开声音"
+      ],
+      "url": "https://arayashiki.art/asobiba/unchi/",
+      "cover": "covers/unchi.jpg",
+      "authorName": null,
+      "authorX": null,
+      "authorSite": "https://arayashiki.art/",
+      "sourceDomain": "arayashiki.art",
+      "addedAt": "2026-12-09",
+      "viaUrl": null,
+      "status": "online",
+      "own": false,
+      "mobile": null
     }
   ]
 }
