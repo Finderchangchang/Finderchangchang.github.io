@@ -6,7 +6,8 @@
   var EN = {
     'meta.title': 'Jiege · AI Field Notes — A stepping stone for your long road',
     'brand': 'Jiege · AI Field Notes',
-    'nav.home': 'Home', 'nav.works': 'Work', 'nav.games': 'Games', 'nav.arena': 'Arena', 'nav.talks': 'Talks', 'nav.help': 'Hire me', 'nav.wx': 'WeChat',
+    'nav.home': 'Home', 'nav.works': 'Work', 'nav.games': 'Games', 'nav.arena': 'Arena', 'nav.talks': 'Talks', 'nav.help': 'Hire me', 'nav.wx': 'WeChat', 'nav.learn': 'Learn',
+    'hl.pill': 'New · AI basics course (in Chinese) →',
     'hero.eyebrow': 'Jiege · AI Field Notes',
     'hero.h1': 'Let me be the step.<br>You go the distance.',
     'hero.lead': 'Thirteen years of code, eight years leading teams. Now AI is my crew, and every detour I took becomes a step for you.',

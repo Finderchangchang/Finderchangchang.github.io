@@ -310,3 +310,10 @@ blockquote { margin-top: 26px; padding: 18px 22px; border-left: 4px solid var(--
 @media (max-width: 860px) {
   .arena-mods-head { margin-top: 36px; }
 }
+
+/* AI 小白课入口（2026-12-10）：首屏标题上面的小标签，跟「杰哥的AI踩坑日记」并排，电脑上不加高度，不挤小游戏条 */
+.hero-learn { display: inline-block; vertical-align: top; margin: 0 0 22px 8px; font-size: 14px; font-weight: 700; color: #fff; background: var(--orange); border: 1px solid var(--orange); border-radius: 999px; padding: 3px 14px; box-shadow: 0 8px 18px -10px rgba(226, 119, 47, .9); }
+.hero-learn:hover { background: var(--orange-deep); border-color: var(--orange-deep); }
+@media (max-width: 860px) {
+  .hero-learn { margin: 0 0 14px 6px; }
+}
